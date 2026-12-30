@@ -22,11 +22,12 @@ export function capsule(box, sel) {
 
 /* Barra delle pagine: si può toccare o trascinare la capsula da una voce all'altra */
 export function tabBar(nav) {
-  const c = capsule(nav, 'a[aria-current]'), links = [...nav.querySelectorAll('a')]; let d = null, block = false;
+  const c = capsule(nav, 'a[aria-current]'), all = [...nav.querySelectorAll('a')]; let links = all;
+  const vis = () => links = all.filter(a => a.offsetWidth); let d = null, block = false;
   const near = x => { const r = nav.getBoundingClientRect(); return links.reduce((a, b) => Math.abs(b.offsetLeft + b.offsetWidth / 2 - (x - r.left)) < Math.abs(a.offsetLeft + a.offsetWidth / 2 - (x - r.left)) ? b : a); };
   const mark = a => links.forEach(l => l.classList.toggle('near', l === a));
-  links.forEach(l => l.draggable = false);
-  nav.addEventListener('pointerdown', e => { if (e.button || !phone.matches) return; const a = near(e.clientX); d = { id: e.pointerId, x: e.clientX, a, mv: false }; block = false; nav.classList.add('press'); mark(a); c.at(a); });
+  all.forEach(l => l.draggable = false);
+  nav.addEventListener('pointerdown', e => { if (e.button || !phone.matches) return; vis(); const a = near(e.clientX); d = { id: e.pointerId, x: e.clientX, a, mv: false }; block = false; nav.classList.add('press'); mark(a); c.at(a); });
   nav.addEventListener('pointermove', e => {
     if (!d || e.pointerId !== d.id) return; if (!d.mv && Math.abs(e.clientX - d.x) < 7) return; if (!d.mv) { d.mv = true; nav.setPointerCapture(e.pointerId); }
     const r = nav.getBoundingClientRect(), w = d.a.offsetWidth, a = near(e.clientX); if (a !== d.a) { d.a = a; mark(a); } c.to(Math.max(links[0].offsetLeft, Math.min(links.at(-1).offsetLeft, e.clientX - r.left - w / 2)), w);
