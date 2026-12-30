@@ -1,0 +1,17 @@
+{
+  "name": "airqino-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prototipo navigabile dell'app AirQino per iOS e Android",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && WEB=1 vite build"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.1",
+    "three": "^0.188.0",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

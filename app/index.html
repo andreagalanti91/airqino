@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d5a40">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Prototipo navigabile dell'app AirQino per iOS e Android. Dati di esempio.">
+<title>AirQino, l'app da provare</title>
+<!--web-->
+<script>(function(d,l){var q=new URLSearchParams(l.search),u=navigator.userAgent,o=q.get('os'),m=matchMedia('(max-width:560px),(pointer:coarse) and (max-height:560px)').matches;d.dataset.os=o==='android'||o==='ios'?o:/Android/.test(u)?'android':'ios';if(m)d.classList.add('vero');else if(q.get('solo'))d.classList.add('solo')})(document.documentElement,location)</script>
+</head>
+<body>
+<div id="fuori">
+  <aside id="guida">
+    <img id="logo" src="./assets/logo-w.webp" width="120" height="56" alt="AirQino">
+    <h1>L’app, da provare.</h1>
+    <p>Scorri, trascina e tocca come faresti sul telefono. I dati sono di esempio.</p>
+    <div class="seg" id="sistema" role="group" aria-label="Sistema"><button data-os="ios">iPhone</button><button data-os="android">Android</button></div>
+    <nav aria-label="Momenti dell’app"><ul id="momenti"></ul></nav>
+  </aside>
+  <div id="telefono"><div id="cassa"><i class="tasto a"></i><i class="tasto b"></i><i class="tasto c"></i><i class="tasto d"></i>
+    <div id="app" data-tab="stazioni" data-modo="casa">
+      <main id="v-stazioni" class="vista su">
+        <div class="umori" aria-hidden="true"><i class="u discreta"></i><i class="u discreta" style="opacity:0"></i></div><div class="raggi" aria-hidden="true"></div>
+        <div id="prodotto" aria-hidden="true"><img id="posa" src="./assets/posa.webp" alt="" fetchpriority="high"><canvas id="gl"></canvas></div>
+        <div id="pager"></div>
+        <div id="dentro" inert></div>
+      </main>
+      <section id="v-mappa" class="vista" aria-label="Mappa" inert></section>
+      <section id="v-avvisi" class="vista" aria-label="Avvisi" inert></section>
+      <section id="v-altro" class="vista" aria-label="Altro" inert></section>
+      <nav id="barra" aria-label="Sezioni"></nav>
+      <div id="stato" aria-hidden="true"><b>17:00</b><i class="foro"></i><span><svg width="18" height="12" viewBox="0 0 18 12"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" width="3" height="12" rx="1"/></svg><svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 2.4c2.300 0 4.400.9 6 2.400l1.100-1.200A10.300 10.300 0 0 0 8.500.7 10.300 10.300 0 0 0 1.400 3.600l1.100 1.200a8.700 8.700 0 0 1 6-2.400zm0 3.800c1.300 0 2.500.5 3.400 1.300L13 6.300a6.600 6.600 0 0 0-9 0l1.100 1.200c.9-.8 2.100-1.300 3.400-1.300zm0 3.500-2 2 .1.100h3.800l.1-.1z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.800" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="18" height="9" rx="2.500"/><path d="M25 4.500v4c.8-.3 1.300-1.100 1.300-2s-.5-1.700-1.300-2z" opacity=".5"/></svg></span></div>
+      <div id="strati"></div>
+      <div id="avviso-sistema" role="status" aria-live="polite"></div><div id="nota" role="status" aria-live="polite"></div>
+      <i id="linea" aria-hidden="true"></i><i id="indietro" aria-hidden="true"></i>
+    </div></div></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
