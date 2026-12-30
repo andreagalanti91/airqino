@@ -23,9 +23,13 @@ const vid = $('.frame video'); new IntersectionObserver(([e]) => { if (still) re
   t.forEach((b, i) => { b.onclick = () => pick(i); b.onkeydown = e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick((i + d + t.length) % t.length, true); } }; }); pick(0); }
 
 /* visore: i prodotti veri, a schermo intero */
-const vw = $('#viewer'), vb = $('#vbody'), names = { landing: 'Landing AirQino', dashboard: 'Dashboard AirQino', app: 'Applicazione AirQino' }, blobs = {}; let back;
+const vw = $('#viewer'), vb = $('#vbody'), names = { landing: 'Landing AirQino', dashboard: 'Dashboard AirQino', app: 'Applicazione AirQino' }, label = { landing: 'Landing', dashboard: 'Dashboard', app: 'Applicazione' }, blobs = {}; let back;
 const url = p => { const s = document.getElementById('p-' + p); if (!s) return `${p}/index.html`; return blobs[p] ??= URL.createObjectURL(new Blob([JSON.parse(s.textContent)], { type: 'text/html' })); };
-const show = p => { const f = document.createElement('iframe'); f.title = names[p]; f.allow = 'fullscreen'; f.src = url(p); vb.replaceChildren(f); $$('[data-p]').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p)); };
+const show = p => { const f = document.createElement('iframe'); f.title = names[p]; f.allow = 'fullscreen'; f.src = url(p);
+  /* finché la pagina si apre si vede già di quale progetto si tratta */
+  const w = document.createElement('div'), im = new Image(), t = document.createElement('span'); w.className = 'wait'; w.setAttribute('role', 'status'); im.alt = ''; im.src = $(`.three [data-open=${p}] img`).src; t.textContent = label[p]; w.append(im, t); f.onload = () => w.classList.add('off'); vb.replaceChildren(f, w); $$('[data-p]').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p)); };
+/* la pagina si scarica appena il puntatore si avvicina al pulsante */
+const pre = {}; $$('[data-open]').forEach(b => ['pointerenter', 'focus', 'touchstart'].forEach(ev => b.addEventListener(ev, () => { const p = b.dataset.open; if (pre[p] || document.getElementById('p-' + p)) return; pre[p] = 1; const l = document.createElement('link'); l.rel = 'prefetch'; l.href = url(p); document.head.append(l); }, { passive: true })));
 $$('[data-open]').forEach(b => b.onclick = () => { back = b; lenis?.stop(); root.style.overflow = 'hidden'; vw.showModal(); show(b.dataset.open); });
 $$('[data-p]').forEach(b => b.onclick = () => show(b.dataset.p));
 $$('[data-w]').forEach(b => b.onclick = () => { vb.classList.toggle('phone', b.dataset.w === 'phone'); $$('[data-w]').forEach(x => x.setAttribute('aria-pressed', x === b)); });

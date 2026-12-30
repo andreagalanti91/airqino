@@ -6,12 +6,13 @@ const mime={webp:'image/webp',mp4:'video/mp4',woff2:'font/woff2'},uri=f=>`data:$
 const js=(await esbuild.build({entryPoints:['src/main.js'],bundle:true,minify:true,write:false,format:'iife',target:'es2021',define:{LABEL:JSON.stringify(uri('label.webp'))}})).outputFiles[0].text.replace(/<\/script/gi,'<\\/script');
 const html=fs.readFileSync('src/index.html','utf8'),css=fs.readFileSync('src/style.css','utf8');
 const sub=(s,f)=>s.replace(/\{\{([\w.-]+)\}\}/g,(_,n)=>f(n));
-const prod={landing:'landing/dist/index.html',dashboard:'dashboard/dist/index.html',app:'presentazione/app/index.html'};
+const prod={landing:'landing/dist/index.html',dashboard:'dashboard/dist/index.html',app:fs.existsSync(P+'/app/dist/index.html')?'app/dist/index.html':'presentazione/app/index.html'};
 // cartella
 fs.rmSync('dist',{recursive:true,force:true});for(const d of ['assets','landing','dashboard','app'])fs.mkdirSync('dist/'+d,{recursive:true});
 for(const f of fs.readdirSync(M))if(f!=='label.webp')fs.copyFileSync(`${M}/${f}`,'dist/assets/'+f);
 // online vanno le versioni a file separati di landing e dashboard, più leggere da aprire
-for(const k of ['landing','dashboard'])fs.cpSync(`${P}/${k}/dist-web`,`dist/${k}`,{recursive:true});fs.copyFileSync(`${P}/${prod.app}`,'dist/app/index.html');
+for(const k of ['landing','dashboard'])fs.cpSync(`${P}/${k}/dist-web`,`dist/${k}`,{recursive:true});
+if(fs.existsSync(P+'/app/dist-web'))fs.cpSync(P+'/app/dist-web','dist/app',{recursive:true});else fs.copyFileSync(`${P}/${prod.app}`,'dist/app/index.html');
 fs.writeFileSync('dist/assets/style.css',sub(css,n=>n));fs.writeFileSync('dist/assets/main.js',js);
 fs.writeFileSync('dist/index.html',sub(html,n=>'assets/'+n).replace('<!--CSS-->','<link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="assets/serif.woff2" crossorigin><link rel="stylesheet" href="assets/style.css"><script defer src="assets/main.js"></script>').replace('<!--JS-->',''));
 // file unico: ogni immagine una volta sola
