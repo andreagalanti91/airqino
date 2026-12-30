@@ -51,7 +51,7 @@ const track = createTrack([
   ['#contatto', .1, { x: .0, y: -.3, s: 1.02, ry: 56.28, rx: .1, rz: 0, sx: -1, sy: .5, gx: 0, ...alba }, { x: 0, y: .5, s: .7 }],
   ['#contatto', .9, { x: .02, y: -.24, s: 1.06, ry: 57.88, rx: .06 }, { x: 0, y: 1.7, s: .8 }],
 ], D);
-const { lenis } = setup({ pinned: true }), cfg = createConfig({ lenis });
+const { lenis, muro } = setup({ pinned: true }), cfg = createConfig({ lenis });
 
 /* Ombra di una persiana sul muro: la luce del sole passa da qui */
 function gobo() {
@@ -99,7 +99,7 @@ const boot = async () => {
     explode(p.parts, S.e); p.root.position.y = -1.5 - S.ax; const open = S.e > .004; p.parts.core.visible = p.parts.fan.visible = open; p.parts.rotor.rotation.y = still ? 0 : t * 4;
     zw = -1.55 * S.s * fit - .35 - S.back * fit; /* aperta e di traverso, la stazione occupa più profondità: il muro arretra quanto serve, a ogni larghezza */ { const a = Math.abs(rig.rotation.y) + Math.abs(S.rx), g = 1.52 * S.s * fit, need = (Math.tan(a) * (hw + g * Math.sin(a)) + g * Math.cos(a)) / (1 - hw * Math.tan(a) / 12) + .22; zw += (Math.min(zw, -need) - zw) * Math.min(1, S.e * 3.2); } wall.position.z = zw; const vivo = su && cfg.post(S, dt, { W, H, zw, fit }), via = su ? 1 - cfg.e : 1;
     const dir = new THREE.Vector3(S.sx, S.sy, 1.15).normalize(); sun.target.position.set(rig.position.x + S.gx, rig.position.y, 0); sun.position.copy(sun.target.position).addScaledVector(dir, 30); C(sun.color, S, 'l'); sun.intensity = S.k; sun.target.updateMatrixWorld();
-    C(amb.color, S, 'd'); amb.intensity = S.a * 1.25; scene.environmentIntensity = S.a * .72; scene.environmentRotation.y = S.ry * .16; C(wall.material.color, S, 'w');
+    C(amb.color, S, 'd'); amb.intensity = S.a * 1.25; scene.environmentIntensity = S.a * .72; scene.environmentRotation.y = S.ry * .16; C(wall.material.color, S, 'w'); if (!su) muro((.2126 * S.wR + .7152 * S.wG + .0722 * S.wB) * S.k);
     C(p.mats.top.color, S, 'c0'); C(p.mats.mid.color, S, 'c1'); C(p.mats.low.color, S, 'c2'); C(p.mats.dome.color, S, 'cd'); p.mats.probe.color.copy(p.mats.dome.color);
     const u = 2 * (12 - zw) * TAN / H; for (const w of words) { const cy = w.cy - x; w.m.visible = via > .01 && cy > -w.h && cy < H + w.h; w.m.material.opacity = via; if (w.m.visible) { w.m.position.set((w.cx - W / 2) * u, (H / 2 - cy) * u, zw + .012); w.m.scale.set(w.w * u, w.h * u, 1); } }
     if (!window.__snap && !coda) tune(dt); if (coda) { if (coda.next().done) { coda = null; finita(); } L.wake(); } r.render(scene, cam);

@@ -28,12 +28,14 @@ export function setup({ pinned = false } = {}) {
   // comparsa dei contenuti: una volta sola, mai legata al prodotto
   if (!still) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' }); $$('[data-in]').forEach(e => io.observe(e)); }
   // barra: tono della sezione sotto
-  const nav = $('#nav'), secs = $$('[data-tone]'); let py = scrollY;
-  const onS = () => { const y = scrollY, s = secs.filter(s => s.getBoundingClientRect().top <= 40).pop(); nav.classList.toggle('top', y < innerHeight * .12); nav.classList.toggle('dark', s?.dataset.tone === 'dark'); nav.classList.toggle('solid', !!s?.closest('.flow')); if (Math.abs(y - py) > 6) { nav.classList.toggle('away', !pinned && y > py && !!s?.closest('.flow')); py = y; } };
+  const nav = $('#nav'), secs = $$('[data-tone]'), tono = { buio: null, onda: null }; let py = scrollY;
+  const onS = () => { const y = scrollY, s = secs.filter(s => s.getBoundingClientRect().top <= 40).pop(); nav.classList.toggle('top', y < innerHeight * .12); const f = !!s?.closest('.flow'); nav.classList.toggle('dark', f || tono.buio === null ? s?.dataset.tone === 'dark' : tono.buio); nav.classList.toggle('solid', !!s?.closest('.flow')); if (Math.abs(y - py) > 6) { nav.classList.toggle('away', !pinned && y > py && !!s?.closest('.flow')); py = y; } };
   addEventListener('scroll', onS, { passive: true }); onS();
   const vid = $('#film video');
   if (vid && !still) new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!vid.src) vid.src = filmUrl; vid.play().catch(() => { }); } else vid.pause(); }, { rootMargin: '30% 0px' }).observe(vid);
-  return { lenis, goTo };
+  /* sul muro il menu segue la luce vera della scena, non il confine tra le sezioni */
+  const muro = l => { const b = tono.buio ? l < .88 : l < .78; if (b !== tono.buio) { tono.buio = b; onS(); } };
+  return { lenis, goTo, muro };
 }
 // Ciclo di disegno: la scena è funzione pura dello scorrimento, più un filo di inerzia per il tocco.
 export function loop({ lenis, track, draw, cover }) {
