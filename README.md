@@ -20,6 +20,8 @@ cd ../dashboard && npm install && npm run build
 cd ../presentazione && npm install && npm run build
 ```
 
+In `landing/` e `dashboard/` la build crea due versioni: `dist/`, un file unico da tenere o spedire, e `dist-web/`, a file separati e più veloce da aprire. Online va la seconda, copiata da `presentazione/build.mjs`.
+
 In `landing/` e `dashboard/`, `npm run dev` apre l'anteprima locale durante le modifiche. `presentazione/app/index.html` è l'anteprima dell'app, già costruita.
 
 ## Online

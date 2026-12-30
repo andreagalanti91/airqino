@@ -137,7 +137,7 @@ const pop = $('#pop'), bn = $('#bn'); bn.onclick = () => { const L = events.filt
 let rt, lw = innerWidth; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (innerWidth !== lw) { lw = innerWidth; render(); } }, 120); });
 $('#pl').innerHTML = ico('play');
 document.fonts.load('500 16px "Instrument Sans Variable"').finally(async () => {
-  route(); stage = await createStage(labelUrl); if (!stage) { $$('.hero').forEach(e => { const i = new Image(); i.src = fallback; i.alt = ''; i.style.cssText = 'position:absolute;left:14%;top:12%;width:72%'; e.prepend(i); }); return; }
+  route(); document.documentElement.classList.remove('wait'); stage = await createStage(labelUrl); if (!stage) { $$('.hero').forEach(e => { const i = new Image(); i.src = fallback; i.alt = ''; i.style.cssText = 'position:absolute;left:14%;top:12%;width:72%'; e.prepend(i); }); return; }
   stage.onProject = a => $$('#pins button').forEach((b, i) => b.style.transform = `translate(${a[i][0]}px,${a[i][1]}px) translate(-50%,-100%)`);
   stage.onSensor = a => { const l = $('#ld'); l.classList.toggle('on', !!a); if (a) l.style.transform = `translate(${a[0]}px,${a[1]}px)`; }; stage.onParts = a => { $('#pt').hidden = !a; if (a) $$('#pt span').forEach((e, i) => e.style.transform = `translate(${a[i][0]}px,${a[i][1]}px) translateX(-50%)`); }; mount(); window.ready = 1;
 });

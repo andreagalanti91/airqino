@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { createProduct, studioEnv, explode } from './product.js';
+import { adapt } from './adapt.js';
 import { ST, V, H, P, LEV, level, PK } from './data.js';
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, Q = Math.PI / 2;
 export const LIV = [
@@ -66,7 +67,7 @@ export async function createStage(labelUrl) {
     lx.putImageData(d, 0, 0); hx.globalCompositeOperation = 'source-over'; hx.globalAlpha = 1; hx.drawImage(base, 0, 0); hx.globalCompositeOperation = 'multiply'; hx.globalAlpha = .62; hx.imageSmoothingQuality = 'high'; hx.drawImage(lo, 0, 0, 1024, 1024); hx.globalCompositeOperation = 'source-over'; hx.globalAlpha = 1; heat.needsUpdate = true; dirty = 4;
   };
   /* ---- stato ---- */
-  let host = null, mode = '', W = 1, Hh = 1, dirty = 4, spin = 0, vel = 0, drag = null, auto = -.35, lt = 0, ang = -.62, angT = -.62, api, cur = null, selMap = 0; const st = { open: 0, sensor: null, tone: '#2f9e6e' }, tv = new THREE.Vector3();
+  let tune = () => { }, warm = 0, host = null, mode = '', W = 1, Hh = 1, dirty = 4, spin = 0, vel = 0, drag = null, auto = -.35, lt = 0, ang = -.62, angT = -.62, api, cur = null, selMap = 0; const st = { open: 0, sensor: null, tone: '#2f9e6e' }, tv = new THREE.Vector3();
   for (const k of ['dome', 'top', 'mid', 'low', 'probe', 'base']) p.mats[k].side = THREE.FrontSide;
   const col = {}; const setLiv = l => { [['top', l.r[0]], ['mid', l.r[1]], ['low', l.r[2]], ['dome', l.dome], ['probe', l.dome]].forEach(([k, c]) => col[k] = new THREE.Color(c)); dirty = 60; };
   setLiv(LIV[0]);
@@ -78,13 +79,13 @@ export async function createStage(labelUrl) {
     else { g.s = Math.min(VH * .74 / 3.2, vw * .5 / 2.9); g.rx = .18; if (W > 700) g.x = vw * .12; }
     g.yw ??= 0; return g;
   };
-  const resize = () => { if (!host) return; W = Math.max(1, host.clientWidth); Hh = Math.max(1, host.clientHeight); r.setPixelRatio(Math.min(2, Math.max(1, Math.sqrt(5e6 / (W * Hh))))); r.setSize(W, Hh, false); cam.aspect = mc.aspect = W / Hh; cam.updateProjectionMatrix(); dirty = 4; };
+  const resize = () => { if (!host) return; W = Math.max(1, host.clientWidth); Hh = Math.max(1, host.clientHeight); const d = Math.min(2, Math.max(1, Math.sqrt(5e6 / (W * Hh)))); tune = adapt(f => { r.setPixelRatio(d * f); dirty = Math.max(dirty, 2); }); r.setPixelRatio(d); r.setSize(W, Hh, false); cam.aspect = mc.aspect = W / Hh; cam.updateProjectionMatrix(); dirty = 4; };
   const ro = new ResizeObserver(resize);
   cv.addEventListener('pointerdown', e => { if (e.button) return; drag = { id: e.pointerId, x: e.clientX }; cv.setPointerCapture(e.pointerId); cv.classList.add('grab'); });
   cv.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const d = e.clientX - drag.x; drag.x = e.clientX; if (mode === 'map') angT = Math.max(-1.7, Math.min(.5, angT + d * .005)); else { spin += d * .009; vel = d * .5; } dirty = 4; });
   const up = () => { drag = null; cv.classList.remove('grab'); }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   const step = now => {
-    requestAnimationFrame(step); const dt = Math.min(.05, (now - lt) / 1000); lt = now; if (!host || document.hidden || !vis) return;
+    requestAnimationFrame(step); const dt = Math.min(.05, (now - lt) / 1000); lt = now; if (!host || document.hidden || !vis) return; if (!still) tune(dt);
     if (mode === 'map') {
       const d = angT - ang; if (Math.abs(d) > .0004) { ang += d * (still ? 1 : 1 - Math.exp(-dt * 8)); dirty = Math.max(dirty, 1); } if (dirty <= 0) return; dirty--;
       const a = W / Hh, dist = Math.max(32, 40.5 / a); mc.position.set(Math.sin(ang) * dist * .76, dist * .62, Math.cos(ang) * dist * .76); mc.lookAt(0, .1, 0); mc.setViewOffset(W, Hh, 0, Hh * .05, W, Hh);
@@ -102,6 +103,8 @@ export async function createStage(labelUrl) {
     const q = st.sensor && SPOT[st.sensor]; halo.visible = !!q && s.foc > .6; if (halo.visible) { halo.position.set(q[0], st.sensor[0] === 'p' ? .625 : .365, q[1]); halo.scale.set(...(st.sensor[0] === 'p' ? [.295, .295, 1] : st.sensor === 'co2' ? [.36, .36, 1] : [.165, .165, 1])); halo.material.color.set(st.tone); }
     glow.color.set(st.tone);
     const B = 7 * s.s * (s.foc > .5 ? .5 : .36) * (1 + s.e * 2); if (Math.abs(key.shadow.camera.right - B) > .1) { Object.assign(key.shadow.camera, { left: -B, right: B, top: B, bottom: -B }); key.shadow.camera.updateProjectionMatrix(); }
+    /* prepara mappa e interno mentre la pagina è ferma: la mappa si disegna in un pixel, subito coperta dal prodotto nello stesso fotogramma */
+    if (warm) { warm = 0; mc.position.set(0, 20, 25); mc.lookAt(0, 0, 0); mc.updateMatrixWorld(); r.setScissorTest(true); r.setScissor(0, 0, 1, 1); r.render(ms, mc); r.setScissorTest(false); p.parts.core.visible = p.parts.fan.visible = true; }
     r.render(scene, cam); if (api.onParts) api.onParts(mode === 'station' && st.open && !st.sensor && s.e > .5 ? PART.map(([k, y]) => { tv.set(0, y, 0); p.parts[k].localToWorld(tv); tv.project(cam); return [(tv.x * .5 + .5) * W, (-tv.y * .5 + .5) * Hh + s.s * 1.72 * Hh / VH]; }) : null); if (halo.visible) { halo.getWorldPosition(tv); tv.y += .0; tv.project(cam); api.onSensor?.([(tv.x * .5 + .5) * W, (-tv.y * .5 + .5) * Hh]); } else api.onSensor?.(null);
   };
   let vis = true; const io = new IntersectionObserver(es => vis = es[es.length - 1].isIntersecting);
@@ -111,5 +114,7 @@ export async function createStage(labelUrl) {
     map(pi, h, sel) { selMap = sel; if (!map) buildMap(); map.pins.forEach((o, j) => { const l = level(pi, V[j][pi][h]); o.userData.c = l < 0 ? '#2447c8' : LEV[l].c; }); paint(pi, h); },
     turn(d) { angT = Math.max(-1.7, Math.min(.5, angT + d)); dirty = 4; }, st, _cur: () => cur,
   };
-  requestAnimationFrame(step); return api;
+  requestAnimationFrame(step); await r.compileAsync(scene, cam).catch(() => { });
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 300)); idle(async () => { if (!map) buildMap(); await r.compileAsync(ms, mc).catch(() => { }); idle(() => warm = 1, { timeout: 1500 }); }, { timeout: 2500 });
+  return api;
 }

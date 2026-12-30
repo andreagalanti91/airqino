@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import Lenis from 'lenis';
+import { adapt } from './adapt.js';
 import { createProduct, studioEnv, explode } from './product.js';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
@@ -45,12 +46,14 @@ vec3 col=mix(BG,DEEP,smoothstep(0.,.35,I));col=mix(col,UV,smoothstep(.25,.75,I))
   gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
   cv.classList.add('on'); gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const l = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
   const uR = gl.getUniformLocation(pr, 'R'), uT = gl.getUniformLocation(pr, 'T');
-  return t => { const d = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); } gl.uniform2f(uR, w, h); gl.uniform1f(uT, 6 + t); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  /* sono sfumature morbide: un pixel per punto basta, anche sugli schermi retina */
+  return t => { const d = Math.min(devicePixelRatio || 1, 1), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); } gl.uniform2f(uR, w, h); gl.uniform1f(uT, 6 + t); gl.drawArrays(gl.TRIANGLES, 0, 3); };
 })();
 
 /* la stazione 3D */
-let st = null;
-(async () => {
+/* si prepara a pagina caricata e ferma, prima che serva: niente scatto al primo scorrimento */
+let st = null; const idle = window.requestIdleCallback || (f => setTimeout(f, 300)), onLoad = f => document.readyState === 'complete' ? f() : addEventListener('load', f, { once: true });
+onLoad(() => idle(async () => {
   const cv = $('#gl'), img = new Image(); img.src = LABEL; await img.decode().catch(() => { });
   let r; try { r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch { cv.hidden = true; $('#still').hidden = false; dirty = 2; return; }
   r.toneMapping = THREE.NeutralToneMapping; r.shadowMap.enabled = true;
@@ -59,20 +62,22 @@ let st = null;
   const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(-4, 7, 6.5); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.normalBias = .03; key.shadow.bias = -.0005; Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 26 }); scene.add(key);
   const uvL = new THREE.DirectionalLight(0x8574ff, 7); uvL.position.set(6, 1.5, -3.5); const uvR = new THREE.DirectionalLight(0x6a55ff, 4); uvR.position.set(-6, -1, -3); const up = new THREE.DirectionalLight(0x7a68ff, 2.2); up.position.set(0, -6, 3); scene.add(uvL, uvR, up);
   const VH = 24 * Math.tan(13 * Math.PI / 180);
-  st = { size() { const W = cv.clientWidth, H = cv.clientHeight; r.setPixelRatio(Math.min(devicePixelRatio || 1, 2, Math.sqrt(4.5e6 / (W * H)))); r.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); },
-    draw(q, m) { const e = .085 * ss(.16, .36, q) * (1 - ss(.5, .74, q)); explode(p.parts, e); p.parts.core.visible = p.parts.fan.visible = e > .003;
+  let was = '', tune = () => { };
+  const s3 = { size() { const W = cv.clientWidth, H = cv.clientHeight, now = [W, H, devicePixelRatio].join(); if (now === was) return; was = now; const d = Math.min(devicePixelRatio || 1, 2, Math.sqrt(4.5e6 / (W * H))); tune = adapt(f => r.setPixelRatio(d * f)); r.setPixelRatio(d); r.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); },
+    draw(q, m, dt) { tune(dt); const e = .085 * ss(.16, .36, q) * (1 - ss(.5, .74, q)); explode(p.parts, e); p.parts.core.visible = p.parts.fan.visible = e > .003;
       const s = (m ? .62 : 1) * mix(1.12, .74, ss(.12, .7, q)) * Math.min(1, cam.aspect * (m ? 2.1 : .8)); rig.scale.setScalar(s); rig.position.y = VH * mix(-.5, m ? -.05 : -.235, ss(-.1, .2, q)); rig.position.y = mix(rig.position.y, VH * (m ? -.06 : -.225), ss(.2, .7, q));
       p.holder.rotation.set(.1, -.9 + q * 5.6, 0); r.render(scene, cam); } };
-  st.size(); dirty = 2;
-})();
+  s3.size(); await r.compileAsync(scene, cam).catch(() => { }); s3.draw(.45, innerWidth < 997, 0); st = s3; dirty = 2;
+}, { timeout: 1500 }));
 
 /* un solo ciclo, tutto legato allo scorrimento */
 const stage = $('#stage'), pin = $('.pin'), S = { l: $('.s-land'), d: $('.s-dash'), a: $('.s-app') }, head = $('#top-bar'), frame = $('.grow'), appx = $('#app'), ul = $('#strip ul'), links = $$('.nav a').map(a => [a, document.getElementById(a.hash.slice(1))]);
 let dirty = 2, ly = -1, t0 = performance.now();
 const put = (e, o, x, y, ry, s) => { e.style.opacity = o; e.style.transform = `translate(-50%,-50%) translate3d(${x},${y},0) rotateY(${ry}deg) scale(${s})`; };
 addEventListener('resize', () => { st?.size(); dirty = 2; }); addEventListener('load', () => dirty = 2);
+let lt = 0;
 function tick(now) {
-  requestAnimationFrame(tick); lenis?.raf(now); if (document.hidden || vw.open) return; const y = scrollY, H = innerHeight, m = innerWidth < 997;
+  requestAnimationFrame(tick); const dt = (now - lt) / 1000; lt = now; lenis?.raf(now); if (document.hidden || vw.open) return; const y = scrollY, H = innerHeight, m = innerWidth < 997;
   if (y < H && waves && (!still || dirty)) waves((now - t0) / 1000 * (still ? 0 : 1));
   if (y === ly && !dirty) return; ly = y; dirty = Math.max(0, dirty - 1);
   head.classList.toggle('g', y > 40); let cur = null; links.forEach(([a, s]) => { if (s.getBoundingClientRect().top < H * .5) cur = a; }); links.forEach(([a]) => a === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
@@ -81,7 +86,7 @@ function tick(now) {
     const o = ss(.26, .34, q), a = ss(.26, .72, q), c = ss(.34, .8, q), W = innerWidth, sw = Math.min(m ? W * .66 : W * .43, m ? 1e9 : H * .72);
     if (m) { put(S.l, o, mix(0, -W * .15, a) + 'px', mix(0, H * .1, a) + 'px', mix(0, 14, a), mix(.3, .92, a)); put(S.d, o, mix(0, W * .17, a) + 'px', mix(0, H * .22, a) + 'px', mix(0, -14, a), mix(.3, .92, a)); put(S.a, ss(.34, .42, q), mix(0, -W * .27, c) + 'px', mix(0, H * .19, c) + 'px', 0, mix(.3, 1, c)); }
     else { const dx = Math.min(W * .262, sw * .68); put(S.l, o, mix(0, -dx, a) + 'px', mix(40, 0, a) + 'px', mix(0, 24, a), mix(.3, .92, a)); put(S.d, o, mix(0, dx, a) + 'px', mix(40, 0, a) + 'px', mix(0, -24, a), mix(.3, .92, a)); put(S.a, ss(.36, .44, q), mix(0, Math.min(W * .17, H * .3), c) + 'px', mix(30, H * .1, c) + 'px', mix(0, -8, c), mix(.3, 1, c)); }
-    st?.draw(q, m); }
+    st?.draw(q, m, dt); }
   if (!still) { const f = frame.parentNode.getBoundingClientRect(), g = frame.offsetTop - frame.parentNode.offsetTop + f.top; frame.style.transform = `scale(${mix(.86, 1, ss(1, .25, 1 - cl(1 - g / H)))})`;
     if (!m) { const r = appx.getBoundingClientRect(), k = cl(-r.top / (r.height - H)); ul.style.transform = `translate3d(${-k * Math.max(0, ul.scrollWidth - innerWidth)}px,0,0)`; } else ul.style.transform = ''; }
 }

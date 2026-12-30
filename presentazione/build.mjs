@@ -10,9 +10,10 @@ const prod={landing:'landing/dist/index.html',dashboard:'dashboard/dist/index.ht
 // cartella
 fs.rmSync('dist',{recursive:true,force:true});for(const d of ['assets','landing','dashboard','app'])fs.mkdirSync('dist/'+d,{recursive:true});
 for(const f of fs.readdirSync(M))if(f!=='label.webp')fs.copyFileSync(`${M}/${f}`,'dist/assets/'+f);
-for(const k in prod)fs.copyFileSync(`${P}/${prod[k]}`,`dist/${k}/index.html`);
+// online vanno le versioni a file separati di landing e dashboard, più leggere da aprire
+for(const k of ['landing','dashboard'])fs.cpSync(`${P}/${k}/dist-web`,`dist/${k}`,{recursive:true});fs.copyFileSync(`${P}/${prod.app}`,'dist/app/index.html');
 fs.writeFileSync('dist/assets/style.css',sub(css,n=>n));fs.writeFileSync('dist/assets/main.js',js);
-fs.writeFileSync('dist/index.html',sub(html,n=>'assets/'+n).replace('<!--CSS-->','<link rel="stylesheet" href="assets/style.css">').replace('<!--JS-->','<script src="assets/main.js"></script>'));
+fs.writeFileSync('dist/index.html',sub(html,n=>'assets/'+n).replace('<!--CSS-->','<link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="assets/serif.woff2" crossorigin><link rel="stylesheet" href="assets/style.css"><script defer src="assets/main.js"></script>').replace('<!--JS-->',''));
 // file unico: ogni immagine una volta sola
 let one=sub(html,n=>'@@'+n+'@@');const seen={};one=one.replace(/(src|poster)="@@([\w.-]+)@@"/g,(_,a,n)=>{if(seen[n])return `data-from="${n}" data-at="${a}"`;seen[n]=1;return `${a}="${uri(n)}" data-id="${n}"`;});
 const pre=`document.querySelectorAll('[data-from]').forEach(function(e){var o=document.querySelector('[data-id="'+e.dataset.from+'"]');e.setAttribute(e.dataset.at,o.getAttribute('src')||o.getAttribute('poster'))});`;

@@ -1,5 +1,5 @@
 import Lenis from 'lenis';
-import filmUrl from '../assets/film2.mp4?inline';
+import filmUrl from '../assets/film2.mp4';
 export const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
 export const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const mobile = () => innerWidth <= 760;

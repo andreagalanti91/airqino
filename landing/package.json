@@ -5,7 +5,7 @@
   "description": "Landing AirQino",
   "scripts": {
     "dev": "vite --config v2/vite.config.js",
-    "build": "vite build --config v2/vite.config.js"
+    "build": "vite build --config v2/vite.config.js && WEB=1 vite build --config v2/vite.config.js"
   },
   "dependencies": {
     "@fontsource-variable/anybody": "^6.0.2",
