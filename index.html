@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0b'/%3E%3Ctext x='5' y='22' font-family='Inter,Arial' font-size='18' fill='%23fff'%3EA%3C/text%3E%3Ctext x='17' y='22' font-family='Georgia,serif' font-style='italic' font-size='18' fill='%23a597ff'%3Eg%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="assets/serif.woff2" crossorigin><link rel="stylesheet" href="assets/style.css"><script defer src="assets/main.js"></script>
 </head>
 <body>
 <a class="skip" href="#landing">Vai ai prodotti</a>
@@ -38,7 +38,7 @@
     <img class="scr s-land" src="assets/landing.webp" alt="La landing di AirQino" width="1280" height="800">
     <img class="scr s-dash" src="assets/panoramica.webp" alt="La dashboard di AirQino" width="1600" height="1000">
     <canvas id="gl" aria-hidden="true"></canvas>
-    <img class="still" id="still" src="assets/stazione3d.webp" alt="La stazione AirQino Outdoor" hidden>
+    <img class="still" id="still" src="assets/stazione3d.webp" alt="La stazione AirQino Outdoor" loading="lazy" hidden>
     <img class="scr s-app" src="assets/app-3.webp" alt="L’app di AirQino" width="603" height="1311">
   </div>
 </section>
@@ -49,7 +49,7 @@
     <div class="side rv"><p>La landing segue AirQino per una giornata intera, dall’alba alla notte. Mentre scorri, la stazione in 3D ruota, si smonta pezzo per pezzo e mostra cosa misura. In fondo c’è la richiesta di preventivo.</p>
     <button class="btn solid" data-open="landing">Prova la landing</button></div>
   </div>
-  <button class="frame grow" data-open="landing" aria-label="Apri la landing a schermo intero"><video muted loop playsinline preload="metadata" poster="assets/landing.webp" width="1280" height="800"><source src="assets/landing.mp4" type="video/mp4"></video></button>
+  <button class="frame grow" data-open="landing" aria-label="Apri la landing a schermo intero"><video muted loop playsinline preload="none" poster="assets/landing.webp" width="1280" height="800"><source src="assets/landing.mp4" type="video/mp4"></video></button>
   <ul class="facts">
     <li class="rv"><h3>Com’è fatta</h3><p>La stazione si smonta lungo lo schermo, dalla base al cappello.</p></li>
     <li class="rv"><h3>Cosa misura</h3><p>Sette inquinanti e gas, più temperatura e umidità, visti da vicino sulla scheda.</p></li>
@@ -72,11 +72,11 @@
       <button role="tab" id="t4" aria-controls="dp" aria-selected="false" tabindex="-1"><b>Avvisi</b><span>Soglie da regolare e registro dei superamenti.</span></button>
     </div>
     <div class="shots" id="dp" role="tabpanel" aria-labelledby="t0">
-      <img class="on" src="assets/panoramica.webp" alt="Pagina Panoramica" width="1600" height="1000">
-      <img src="assets/mappa.webp" alt="Pagina Mappa" width="1600" height="1000">
-      <img src="assets/stazione.webp" alt="Pagina Stazione" width="1600" height="1000">
-      <img src="assets/analisi.webp" alt="Pagina Analisi" width="1600" height="1000">
-      <img src="assets/avvisi.webp" alt="Pagina Avvisi" width="1600" height="1000">
+      <img class="on" src="assets/panoramica.webp" alt="Pagina Panoramica" width="1600" height="1000" loading="lazy" decoding="async">
+      <img src="assets/mappa.webp" alt="Pagina Mappa" width="1600" height="1000" loading="lazy" decoding="async">
+      <img src="assets/stazione.webp" alt="Pagina Stazione" width="1600" height="1000" loading="lazy" decoding="async">
+      <img src="assets/analisi.webp" alt="Pagina Analisi" width="1600" height="1000" loading="lazy" decoding="async">
+      <img src="assets/avvisi.webp" alt="Pagina Avvisi" width="1600" height="1000" loading="lazy" decoding="async">
     </div>
   </div>
   <p class="cap">Dati di esempio. Borgo Arno è un Comune di fantasia.</p>
@@ -90,14 +90,14 @@
       <button class="btn solid" data-open="app">Guarda l’app</button></div>
     </div>
     <div class="strip" id="strip" role="group" aria-label="Le otto schermate dell’app"><ul>
-      <li><img src="assets/app-2.webp" alt="Schermata della stazione, sfondo verde" width="603" height="1311"><p>La stazione adesso</p></li>
-      <li><img src="assets/app-3.webp" alt="Schermata di allerta, sfondo rosso" width="603" height="1311"><p>Quando un valore sale</p></li>
-      <li><img src="assets/app-4.webp" alt="Schermata della scuola, sfondo turchese" width="603" height="1311"><p>Una risposta per tutti</p></li>
-      <li><img src="assets/app-1.webp" alt="Schermata della rete con mappa 3D" width="603" height="1311"><p>Tutta la rete</p></li>
-      <li><img src="assets/app-5.webp" alt="Schermata delle ultime 24 ore" width="603" height="1311"><p>Le ultime 24 ore</p></li>
-      <li><img src="assets/app-7.webp" alt="Schermata con la stazione smontata" width="603" height="1311"><p>Dentro la stazione</p></li>
-      <li><img src="assets/app-6.webp" alt="Schermata per creare un avviso, sfondo ocra" width="603" height="1311"><p>Un avviso su misura</p></li>
-      <li><img src="assets/app-8.webp" alt="Schermata per aggiungere una stazione" width="603" height="1311"><p>Una nuova stazione</p></li>
+      <li><img src="assets/app-2.webp" alt="Schermata della stazione, sfondo verde" width="603" height="1311" loading="lazy" decoding="async"><p>La stazione adesso</p></li>
+      <li><img src="assets/app-3.webp" alt="Schermata di allerta, sfondo rosso" width="603" height="1311" loading="lazy" decoding="async"><p>Quando un valore sale</p></li>
+      <li><img src="assets/app-4.webp" alt="Schermata della scuola, sfondo turchese" width="603" height="1311" loading="lazy" decoding="async"><p>Una risposta per tutti</p></li>
+      <li><img src="assets/app-1.webp" alt="Schermata della rete con mappa 3D" width="603" height="1311" loading="lazy" decoding="async"><p>Tutta la rete</p></li>
+      <li><img src="assets/app-5.webp" alt="Schermata delle ultime 24 ore" width="603" height="1311" loading="lazy" decoding="async"><p>Le ultime 24 ore</p></li>
+      <li><img src="assets/app-7.webp" alt="Schermata con la stazione smontata" width="603" height="1311" loading="lazy" decoding="async"><p>Dentro la stazione</p></li>
+      <li><img src="assets/app-6.webp" alt="Schermata per creare un avviso, sfondo ocra" width="603" height="1311" loading="lazy" decoding="async"><p>Un avviso su misura</p></li>
+      <li><img src="assets/app-8.webp" alt="Schermata per aggiungere una stazione" width="603" height="1311" loading="lazy" decoding="async"><p>Una nuova stazione</p></li>
     </ul></div>
     <p class="cap wrap">Dati di esempio.</p>
   </div>
@@ -109,8 +109,8 @@
     <div class="side rv"><p>Stesso modello 3D, stessi dati, stessi colori. Alle 17:00 la stazione ferroviaria segna 67: chi è in ufficio e chi è per strada vedono lo stesso numero, con lo stesso rosso.</p></div>
   </div>
   <div class="fam">
-    <figure class="f-tab rv"><div><img src="assets/tabella.webp" alt="Tabella delle stazioni nella dashboard: Stazione ferroviaria, livello scarsa, NO₂ 67" loading="lazy"><i class="mark" aria-hidden="true"></i></div><figcaption>Nella dashboard</figcaption></figure>
-    <figure class="f-app rv"><img src="assets/app-3-crop.webp" alt="App: Stazione ferroviaria, livello scarsa, 67 µg/m³ di NO₂" loading="lazy"><figcaption>Nell’app</figcaption></figure>
+    <figure class="f-tab rv"><div><img src="assets/tabella.webp" alt="Tabella delle stazioni nella dashboard: Stazione ferroviaria, livello scarsa, NO₂ 67" width="1374" height="824" loading="lazy"><i class="mark" aria-hidden="true"></i></div><figcaption>Nella dashboard</figcaption></figure>
+    <figure class="f-app rv"><img src="assets/app-3-crop.webp" alt="App: Stazione ferroviaria, livello scarsa, 67 µg/m³ di NO₂" width="900" height="1060" loading="lazy"><figcaption>Nell’app</figcaption></figure>
   </div>
   <ul class="scale rv" aria-label="Scala colori comune, livelli dell’indice europeo">
     <li style="--c:#2FB3B0">Buona</li><li style="--c:#2F9E6E">Discreta</li><li style="--c:#E0A62B">Moderata</li><li style="--c:#DF5138">Scarsa</li><li style="--c:#96163F">Molto scarsa</li><li style="--c:#6D2A86">Estremamente scarsa</li>
@@ -159,6 +159,6 @@
   </div>
   <div class="vbody" id="vbody"></div>
 </dialog>
-<script src="assets/main.js"></script>
+
 </body>
 </html>
