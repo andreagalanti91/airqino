@@ -12,6 +12,7 @@ const WHY = ['Valori bassi per tutti gli inquinanti.', 'Condizioni nella norma. 
 const say = s => { const x = indexAt(s, H - 1); return x.l ? `${WHY[x.l]} ${pn(x.p)}, ${num(V[s][x.p][H - 1])}\u00a0${P[x.p].u}.` : WHY[0]; };
 // Il 3D si carica a parte: numeri e grafici compaiono subito, il prodotto arriva appena pronto
 const loadStage = () => __WEB__ ? new Promise((ok, no) => { const s = document.createElement('script'); s.src = './assets/stage.js?v=' + __V__; s.onload = () => ok(window.AQ); s.onerror = no; document.head.append(s); }) : import('./stage.js');
+const stageFile = loadStage(); stageFile.catch(() => { });
 let stage = null, caps = [], tab = null;
 
 /* ---------- ossatura ---------- */
@@ -140,7 +141,7 @@ let rt, lw = innerWidth; addEventListener('resize', () => { clearTimeout(rt); rt
 $('#pl').innerHTML = ico('play'); tab = tabBar($('nav')); caps = [$('#per'), $('.g-seg')].map(e => capsule(e, '[aria-pressed=true]'));
 const font = document.fonts.load('500 16px "Instrument Sans Variable"').catch(() => { }), wait = new Promise(f => setTimeout(f, 400, 1));
 Promise.race([font, wait]).then(async late => {
-  route(); document.documentElement.classList.remove('wait'); if (late === 1) font.then(() => render()); stage = await loadStage().then(m => m.createStage(labelUrl)).catch(() => null); if (!stage) { $$('.hero').forEach(e => { const i = new Image(); i.src = fallback; i.alt = ''; i.style.cssText = 'position:absolute;left:14%;top:12%;width:72%'; e.prepend(i); }); return; }
+  route(); document.documentElement.classList.remove('wait'); if (late === 1) font.then(() => render()); stage = await stageFile.then(m => m.createStage(labelUrl)).catch(() => null); if (!stage) { $$('.hero').forEach(e => { const i = new Image(); i.src = fallback; i.alt = ''; i.style.cssText = 'position:absolute;left:14%;top:12%;width:72%'; e.prepend(i); }); return; }
   stage.onProject = a => $$('#pins button').forEach((b, i) => b.style.transform = `translate(${a[i][0]}px,${a[i][1]}px) translate(-50%,-100%)`);
   stage.onSensor = a => { const l = $('#ld'); l.classList.toggle('on', !!a); if (a) l.style.transform = `translate(${a[0]}px,${a[1]}px)`; }; stage.onParts = a => { $('#pt').hidden = !a; if (a) $$('#pt span').forEach((e, i) => e.style.transform = `translate(${a[i][0]}px,${a[i][1]}px) translateX(-50%)`); }; mount(); window.ready = 1;
 });

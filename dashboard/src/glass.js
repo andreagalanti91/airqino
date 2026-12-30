@@ -15,7 +15,7 @@ export function capsule(box, sel) {
   const snap = () => { p.x = t.x; p.w = t.w; p.vx = p.vw = 0; paint(); };
   const to = (x, w) => { t.x = x; t.w = w; if (!set || still.matches) { set = true; snap(); } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
   const at = a => to(a.offsetLeft, a.offsetWidth);
-  const place = now => { const a = box.querySelector(sel); if (!a || !a.offsetWidth) { set = false; el.style.opacity = 0; return; } el.style.opacity = 1; if (now) { cancelAnimationFrame(raf); raf = 0; set = false; } at(a); };
+  const place = now => { const a = [...box.querySelectorAll(sel)].find(e => e.offsetWidth); if (!a) { set = false; el.style.opacity = 0; return; } el.style.opacity = 1; if (now) { cancelAnimationFrame(raf); raf = 0; set = false; } at(a); };
   new ResizeObserver(() => { if (!raf) place(true); else place(); }).observe(box);
   return { place, to, at, el };
 }
