@@ -20,7 +20,9 @@ cd ../dashboard && npm install && npm run build
 cd ../presentazione && npm install && npm run build
 ```
 
-In `landing/` e `dashboard/` la build crea due versioni: `dist/`, un file unico da tenere o spedire, e `dist-web/`, a file separati e più veloce da aprire. Online va la seconda, copiata da `presentazione/build.mjs`.
+In `landing/` e `dashboard/` la build crea due versioni: `dist/`, un file unico da tenere o spedire, e `dist-web/`, a file separati e più veloce da aprire. Online va la seconda, copiata da `presentazione/build.mjs`. Nella dashboard il 3D è un file a parte (`assets/stage.js`), così numeri e grafici compaiono prima.
+
+La dashboard segue le linee guida Apple su Liquid Glass ([Materials](https://developer.apple.com/design/human-interface-guidelines/materials), [Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars)): stile in `dashboard/src/glass.css`, movimento in `dashboard/src/glass.js`.
 
 In `landing/` e `dashboard/`, `npm run dev` apre l'anteprima locale durante le modifiche. `presentazione/app/index.html` è l'anteprima dell'app, già costruita.
 

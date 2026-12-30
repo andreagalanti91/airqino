@@ -79,3 +79,9 @@ export function bins(per, end = H) {
 // medie giornaliere di calendario del 2026
 export const DAY0 = Math.round((Date.UTC(2026, 0, 1) - T0) / 36e5);
 export const daily = (s, p) => { const o = []; for (let f = DAY0; f < H; f += 24) o.push({ f, v: mean(V[s][p], f, Math.min(H, f + 24)) }); return o; };
+/* livree e parti del prodotto */
+export const LIV = [
+  { k: 'orig', n: 'Originale', dome: '#e8e9eb', r: ['#e8e9eb', '#e8e9eb', '#e8e9eb'] }, { k: 'tri', n: 'Tricolore', dome: '#e8e9eb', r: ['#c8283c', '#e8e9eb', '#12804a'] },
+  { k: 'cotto', n: 'Cotto', dome: '#eaddcb', r: ['#b4532f', '#c96f45', '#dc9468'] }, { k: 'laguna', n: 'Laguna', dome: '#dbe8e7', r: ['#0f5c6e', '#2b8a98', '#7dc0c4'] }, { k: 'bosco', n: 'Bosco', dome: '#e3e6d6', r: ['#2f5a3a', '#5d8a4e', '#a2b86a'] },
+];
+export const PART = [['base', 0, 'Base'], ['core', .3, 'Sensori'], ['dome', .9, 'Scocca'], ['fan', 0, 'Ventola'], ['low', .2, 'Lamella'], ['mid', .2, 'Lamella'], ['top', .2, 'Cappello']];

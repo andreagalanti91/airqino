@@ -2,15 +2,10 @@ import * as THREE from 'three';
 import { createProduct, studioEnv, explode } from './product.js';
 import { adapt } from './adapt.js';
 import { warmUp, steps, compile } from './warm.js';
-import { ST, V, H, P, LEV, level, PK } from './data.js';
+import { ST, V, H, P, LEV, level, PK, LIV, PART } from './data.js';
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, Q = Math.PI / 2;
-export const LIV = [
-  { k: 'orig', n: 'Originale', dome: '#e8e9eb', r: ['#e8e9eb', '#e8e9eb', '#e8e9eb'] }, { k: 'tri', n: 'Tricolore', dome: '#e8e9eb', r: ['#c8283c', '#e8e9eb', '#12804a'] },
-  { k: 'cotto', n: 'Cotto', dome: '#eaddcb', r: ['#b4532f', '#c96f45', '#dc9468'] }, { k: 'laguna', n: 'Laguna', dome: '#dbe8e7', r: ['#0f5c6e', '#2b8a98', '#7dc0c4'] }, { k: 'bosco', n: 'Bosco', dome: '#e3e6d6', r: ['#2f5a3a', '#5d8a4e', '#a2b86a'] },
-];
 // posizione dei sensori sulla scheda (illustrativa)
 const SPOT = { pm25: [.35, .23, .42], pm10: [.35, .23, .42], no2: [-.45, .42, .17], o3: [-.15, .5, .17], co: [-.57, .12, .17], voc: [-.27, .18, .17], co2: [-.42, -.38, .33] };
-export const PART = [['base', 0, 'Base'], ['core', .3, 'Sensori'], ['dome', .9, 'Scocca'], ['fan', 0, 'Ventola'], ['low', .2, 'Lamella'], ['mid', .2, 'Lamella'], ['top', .2, 'Cappello']];
 export async function createStage(labelUrl) {
   const cv = document.createElement('canvas'); cv.className = 'gl'; cv.setAttribute('aria-hidden', 'true');
   let r; try { r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch { return null; }
@@ -75,7 +70,7 @@ export async function createStage(labelUrl) {
   const goal = () => {
     const vw = VH * W / Hh, o = st.open; let g = { x: 0, y: 0, s: 1, rx: .16, rz: -.05, ax: .05, e: 0, foc: 0 };
     if (mode === 'card') { const L = 3.1 + 14.6 * o * .5; g.e = o * .5; g.s = Math.min(vw * .82 / 2.9, VH * (o ? .62 : .56) / L); g.ax = o ? 1.15 : .05; g.y = VH * .1; g.rx = o ? .3 : .2; }
-    else if (st.sensor && SPOT[st.sensor]) { const q = SPOT[st.sensor]; g = { ...g, s: Math.min(2.5, VH * .46, vw * .3) * 1.0, rx: .92, rz: 0, e: 2, foc: 1, ry: -Math.atan2(q[0], q[1]) + .32, y: .55, x: 0 }; }
+    else if (st.sensor && SPOT[st.sensor]) { const q = SPOT[st.sensor]; g = { ...g, s: Math.min(2.5, VH * .46, vw * .3) * 1.0, rx: .92, rz: 0, e: 2, foc: 1, ry: -Math.atan2(q[0], q[1]) + .32, y: W > 700 ? .55 : .12, x: 0 }; }
     else if (o) { g.e = .6; g.s = Math.min(vw * .9 / 12.4, VH * .6 / 2.9); g.rz = -Q; g.ax = 1.37; g.y = VH * .03; g.rx = .12; g.yw = -.3; }
     else { g.s = Math.min(VH * .74 / 3.2, vw * .5 / 2.9); g.rx = .18; if (W > 700) g.x = vw * .12; }
     g.yw ??= 0; return g;
