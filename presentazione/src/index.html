@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AirQino, dal design al codice · Andrea Galanti</title>
-<meta name="description" content="Proposta di redesign per AirQino: landing, dashboard e app da provare in un solo posto.">
+<title>Tre progetti per AirQino · Andrea Galanti</title>
+<meta name="description" content="Proposta di redesign per AirQino: landing, dashboard e applicazione da provare in un solo posto.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0b'/%3E%3Ctext x='5' y='22' font-family='Inter,Arial' font-size='18' fill='%23fff'%3EA%3C/text%3E%3Ctext x='17' y='22' font-family='Georgia,serif' font-style='italic' font-size='18' fill='%23a597ff'%3Eg%3C/text%3E%3C/svg%3E">
@@ -16,7 +16,7 @@
 <header class="head" id="top-bar">
   <a class="name" href="#inizio">Andrea Galanti<span class="sub">AI Product Designer · Team lead</span></a>
   <div class="head-r">
-    <nav class="nav" aria-label="Sezioni"><a href="#landing">Landing</a><a href="#dashboard">Dashboard</a><a href="#app">App</a><a href="#progetto">Progetto</a></nav>
+    <nav class="nav" aria-label="Sezioni"><a href="#landing">Landing</a><a href="#dashboard">Dashboard</a><a href="#app">Applicazione</a><a href="#servizi">Servizi</a></nav>
     <a class="btn outline sm" href="#contatti">Parliamone</a>
   </div>
 </header>
@@ -24,31 +24,37 @@
 <main>
 <section class="intro wrap" id="inizio">
   <canvas class="waves" id="waves" aria-hidden="true"></canvas>
-  <h1 id="headline">AirQino, dal <em>design</em> al codice.</h1>
+  <h1 id="headline">Tre <em>progetti</em> per AirQino.</h1>
   <div class="lead-foot">
     <p class="for">Proposta di redesign per TEA Group<br><span>Dicembre 2026</span></p>
-    <p class="bio">Sono Andrea Galanti, product designer. Lavoro dove si incontrano design, codice e AI, dal 2013, con aziende come TeamSystem, Autogrill, Unicoop, De’ Longhi, THUN e Sky. Vengo dallo sviluppo: disegno i prodotti e porto le interfacce fino al codice.</p>
+    <p class="bio">Sono Andrea Galanti, product designer. Disegno i prodotti e porto le interfacce fino al codice. Qui trovi una landing, una dashboard e un’applicazione, tutte da aprire.</p>
   </div>
+  <ul class="three">
+    <li><button data-open="landing" aria-label="Apri la landing"><span class="pic"><img src="{{landing.webp}}" alt="" width="1280" height="800"></span><span class="tx"><b>Landing</b><span>UX/UI design e sviluppo frontend</span></span><i class="btn outline sm" aria-hidden="true">Apri</i></button></li>
+    <li><button data-open="dashboard" aria-label="Apri la dashboard"><span class="pic"><img src="{{panoramica.webp}}" alt="" width="1600" height="1000"></span><span class="tx"><b>Dashboard</b><span>UX/UI design e sviluppo frontend</span></span><i class="btn outline sm" aria-hidden="true">Apri</i></button></li>
+    <li><button data-open="app" aria-label="Apri l’applicazione"><span class="pic ph"><img src="{{app-2.webp}}" alt="" width="603" height="1311"><img src="{{app-3.webp}}" alt="" width="603" height="1311"></span><span class="tx"><b>Applicazione</b><span>UX/UI design</span></span><i class="btn outline sm" aria-hidden="true">Apri</i></button></li>
+  </ul>
 </section>
 
 <section class="stage" id="stage" aria-labelledby="stage-t">
   <div class="pin">
     <div class="glow" aria-hidden="true"></div>
     <h2 class="big" id="stage-t"><span>Una stazione,</span> <span id="st2">tre <em>schermi.</em></span></h2>
-    <img class="scr s-land" src="{{landing.webp}}" alt="La landing di AirQino" width="1280" height="800">
-    <img class="scr s-dash" src="{{panoramica.webp}}" alt="La dashboard di AirQino" width="1600" height="1000">
+    <figure class="scr s-land"><img src="{{landing.webp}}" alt="La landing di AirQino" width="1280" height="800"><figcaption>Landing</figcaption></figure>
+    <figure class="scr s-dash"><img src="{{panoramica.webp}}" alt="La dashboard di AirQino" width="1600" height="1000"><figcaption>Dashboard</figcaption></figure>
     <canvas id="gl" aria-hidden="true"></canvas>
     <img class="still" id="still" src="{{stazione3d.webp}}" alt="La stazione AirQino Outdoor" loading="lazy" hidden>
-    <img class="scr s-app" src="{{app-3.webp}}" alt="L’app di AirQino" width="603" height="1311">
+    <figure class="scr s-app"><img src="{{app-3.webp}}" alt="L’app di AirQino" width="603" height="1311"><figcaption>Applicazione</figcaption></figure>
   </div>
 </section>
 
 <section class="chap wrap" id="landing">
   <div class="chap-h">
-    <h2 class="big rv">Il prodotto al <em>centro.</em></h2>
-    <div class="side rv"><p>La landing segue AirQino per una giornata intera, dall’alba alla notte. Mentre scorri, la stazione in 3D ruota, si smonta pezzo per pezzo e mostra cosa misura. In fondo c’è la richiesta di preventivo.</p>
-    <button class="btn solid" data-open="landing">Prova la landing</button></div>
+    <h2 class="big rv">La <em>landing.</em></h2>
+    <div class="side rv"><p class="claim">Il prodotto al centro.</p><p>La landing segue AirQino per una giornata intera, dall’alba alla notte. Mentre scorri, la stazione in 3D ruota, si smonta pezzo per pezzo e mostra cosa misura. In fondo c’è la richiesta di preventivo.</p>
+    <button class="btn solid" data-open="landing">Apri la landing</button></div>
   </div>
+  <ul class="meta"><li>Progetto 1 di 3</li><li>UX/UI design e sviluppo frontend</li><li>Prototipo funzionante, desktop e telefono</li></ul>
   <button class="frame grow" data-open="landing" aria-label="Apri la landing a schermo intero"><video muted loop playsinline preload="none" poster="{{landing.webp}}" width="1280" height="800"><source src="{{landing.mp4}}" type="video/mp4"></video></button>
   <ul class="facts">
     <li class="rv"><h3>Com’è fatta</h3><p>La stazione si smonta lungo lo schermo, dalla base al cappello.</p></li>
@@ -59,10 +65,11 @@
 
 <section class="chap wrap" id="dashboard">
   <div class="chap-h">
-    <h2 class="big rv">Dalla rete al singolo <em>sensore.</em></h2>
-    <div class="side rv"><p>La dashboard è lo strumento di chi gestisce le stazioni. Si parte dalla situazione generale e si arriva alla singola misura in un paio di clic.</p>
-    <button class="btn solid" data-open="dashboard">Prova la dashboard</button></div>
+    <h2 class="big rv">La <em>dashboard.</em></h2>
+    <div class="side rv"><p class="claim">Dalla rete al singolo sensore.</p><p>La dashboard è lo strumento di chi gestisce le stazioni. Si parte dalla situazione generale e si arriva alla singola misura in un paio di clic.</p>
+    <button class="btn solid" data-open="dashboard">Apri la dashboard</button></div>
   </div>
+  <ul class="meta"><li>Progetto 2 di 3</li><li>UX/UI design e sviluppo frontend</li><li>Prototipo navigabile, cinque pagine</li></ul>
   <div class="dash">
     <div class="tabs" role="tablist" aria-label="Pagine della dashboard" aria-orientation="vertical">
       <button role="tab" id="t0" aria-controls="dp" aria-selected="true"><b>Panoramica</b><span>Inquinanti, stazioni e limiti 2030 nella stessa pagina.</span></button>
@@ -85,11 +92,12 @@
 <section class="appx" id="app">
   <div class="apin">
     <div class="chap-h wrap">
-      <h2 class="big rv">Il colore dice com’è l’<em>aria.</em></h2>
-      <div class="side rv"><p>Lo sfondo dell’app segue i livelli dell’indice europeo: si capisce la situazione prima ancora di leggere un numero.</p>
-      <button class="btn solid" data-open="app">Guarda l’app</button></div>
+      <h2 class="big rv">L’<em>applicazione.</em></h2>
+      <div class="side rv"><p class="claim">Il colore dice com’è l’aria.</p><p>Lo sfondo segue i livelli dell’indice europeo: si capisce la situazione prima ancora di leggere un numero.</p>
+      <button class="btn solid" data-open="app">Apri l’applicazione</button></div>
     </div>
-    <div class="strip" id="strip" role="group" aria-label="Le otto schermate dell’app"><ul>
+  <ul class="meta wrap"><li>Progetto 3 di 3</li><li>UX/UI design</li><li>Otto schermate di presentazione, con dati di esempio</li></ul>
+    <div class="strip" id="strip" role="group" aria-label="Le otto schermate dell’applicazione"><ul>
       <li><img src="{{app-2.webp}}" alt="Schermata della stazione, sfondo verde" width="603" height="1311" loading="lazy" decoding="async"><p>La stazione adesso</p></li>
       <li><img src="{{app-3.webp}}" alt="Schermata di allerta, sfondo rosso" width="603" height="1311" loading="lazy" decoding="async"><p>Quando un valore sale</p></li>
       <li><img src="{{app-4.webp}}" alt="Schermata della scuola, sfondo turchese" width="603" height="1311" loading="lazy" decoding="async"><p>Una risposta per tutti</p></li>
@@ -99,7 +107,6 @@
       <li><img src="{{app-6.webp}}" alt="Schermata per creare un avviso, sfondo ocra" width="603" height="1311" loading="lazy" decoding="async"><p>Un avviso su misura</p></li>
       <li><img src="{{app-8.webp}}" alt="Schermata per aggiungere una stazione" width="603" height="1311" loading="lazy" decoding="async"><p>Una nuova stazione</p></li>
     </ul></div>
-    <p class="cap wrap">Dati di esempio.</p>
   </div>
 </section>
 
@@ -110,21 +117,33 @@
   </div>
   <div class="fam">
     <figure class="f-tab rv"><div><img src="{{tabella.webp}}" alt="Tabella delle stazioni nella dashboard: Stazione ferroviaria, livello scarsa, NO₂ 67" width="1374" height="824" loading="lazy"><i class="mark" aria-hidden="true"></i></div><figcaption>Nella dashboard</figcaption></figure>
-    <figure class="f-app rv"><img src="{{app-3-crop.webp}}" alt="App: Stazione ferroviaria, livello scarsa, 67 µg/m³ di NO₂" width="900" height="1060" loading="lazy"><figcaption>Nell’app</figcaption></figure>
+    <figure class="f-app rv"><img src="{{app-3-crop.webp}}" alt="App: Stazione ferroviaria, livello scarsa, 67 µg/m³ di NO₂" width="900" height="1060" loading="lazy"><figcaption>Nell’applicazione</figcaption></figure>
   </div>
   <ul class="scale rv" aria-label="Scala colori comune, livelli dell’indice europeo">
     <li style="--c:#2FB3B0">Buona</li><li style="--c:#2F9E6E">Discreta</li><li style="--c:#E0A62B">Moderata</li><li style="--c:#DF5138">Scarsa</li><li style="--c:#96163F">Molto scarsa</li><li style="--c:#6D2A86">Estremamente scarsa</li>
   </ul>
 </section>
 
+<section class="chap wrap" id="servizi">
+  <div class="chap-h">
+    <h2 class="big rv">I miei <em>servizi.</em></h2>
+    <div class="side rv"><p>Lavoro dove si incontrano design, codice e AI, dal 2013, con aziende come TeamSystem, Autogrill, Unicoop, De’ Longhi, THUN e Sky. Vengo dallo sviluppo: chi disegna l’interfaccia è la stessa persona che la costruisce.</p></div>
+  </div>
+  <div class="serv">
+    <article class="rv"><h3>UX/UI design</h3><ul><li>User experience</li><li>Wireframe e prototipi</li><li>User interface</li><li>App iOS e Android</li><li>Design system e pattern</li></ul><p><span>In questa proposta</span>Landing, Dashboard, Applicazione</p></article>
+    <article class="rv"><h3>Sviluppo frontend</h3><ul><li>Dal design al codice</li><li>Prototipi funzionanti con l’AI</li><li>Design system pronti per l’AI</li></ul><p><span>In questa proposta</span>Landing, Dashboard</p></article>
+    <article class="rv"><h3>AI per i team</h3><ul><li>Product design con l’AI</li><li>Processi e flussi di lavoro</li><li>Formazione dei team</li></ul><p><span>Non compreso in questa proposta</span></p></article>
+  </div>
+</section>
+
 <section class="chap wrap" id="progetto">
-  <h2 class="big rv">Il <em>progetto.</em></h2>
+  <h2 class="big rv">La <em>proposta.</em></h2>
   <ul class="works">
-    <li class="rv"><b>Landing</b><span>Redesign e sviluppo</span><span>Prototipo funzionante, desktop e telefono</span><button class="btn outline sm" data-open="landing" aria-label="Apri la landing">Apri</button></li>
-    <li class="rv"><b>Dashboard</b><span>Redesign e sviluppo</span><span>Prototipo navigabile, cinque pagine</span><button class="btn outline sm" data-open="dashboard" aria-label="Apri la dashboard">Apri</button></li>
-    <li class="rv"><b>App</b><span>Design</span><span>Otto schermate di presentazione</span><button class="btn outline sm" data-open="app" aria-label="Apri l’app">Apri</button></li>
+    <li class="rv"><b>Landing</b><span>UX/UI design e sviluppo frontend</span><span>Prototipo funzionante, desktop e telefono</span><button class="btn outline sm" data-open="landing" aria-label="Apri la landing">Apri</button></li>
+    <li class="rv"><b>Dashboard</b><span>UX/UI design e sviluppo frontend</span><span>Prototipo navigabile, cinque pagine</span><button class="btn outline sm" data-open="dashboard" aria-label="Apri la dashboard">Apri</button></li>
+    <li class="rv"><b>Applicazione</b><span>UX/UI design</span><span>Otto schermate di presentazione</span><button class="btn outline sm" data-open="app" aria-label="Apri l’applicazione">Apri</button></li>
   </ul>
-  <p class="cap">Il modello 3D è ricostruito dalle foto pubbliche e l’interno è illustrativo. I dati di dashboard e app sono inventati per la presentazione.</p>
+  <p class="cap">Il modello 3D è ricostruito dalle foto pubbliche e l’interno è illustrativo. I dati di dashboard e applicazione sono inventati per la presentazione.</p>
 </section>
 
 <section class="chap wrap" id="lavori">
@@ -153,7 +172,7 @@
 
 <dialog class="viewer" id="viewer" aria-label="Prodotto a schermo intero">
   <div class="vbar">
-    <div class="seg" role="group" aria-label="Prodotto"><button data-p="landing">Landing</button><button data-p="dashboard">Dashboard</button><button data-p="app">App</button></div>
+    <div class="seg" role="group" aria-label="Prodotto"><button data-p="landing">Landing</button><button data-p="dashboard">Dashboard</button><button data-p="app">Applicazione</button></div>
     <div class="vr"><div class="seg wsw" role="group" aria-label="Larghezza"><button data-w="full" aria-pressed="true">Desktop</button><button data-w="phone" aria-pressed="false">Telefono</button></div>
     <button class="btn solid sm" id="vclose">Chiudi</button></div>
   </div>

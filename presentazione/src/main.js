@@ -23,7 +23,7 @@ const vid = $('.frame video'); new IntersectionObserver(([e]) => { if (still) re
   t.forEach((b, i) => { b.onclick = () => pick(i); b.onkeydown = e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick((i + d + t.length) % t.length, true); } }; }); pick(0); }
 
 /* visore: i prodotti veri, a schermo intero */
-const vw = $('#viewer'), vb = $('#vbody'), names = { landing: 'Landing AirQino', dashboard: 'Dashboard AirQino', app: 'App AirQino' }, blobs = {}; let back;
+const vw = $('#viewer'), vb = $('#vbody'), names = { landing: 'Landing AirQino', dashboard: 'Dashboard AirQino', app: 'Applicazione AirQino' }, blobs = {}; let back;
 const url = p => { const s = document.getElementById('p-' + p); if (!s) return `${p}/index.html`; return blobs[p] ??= URL.createObjectURL(new Blob([JSON.parse(s.textContent)], { type: 'text/html' })); };
 const show = p => { const f = document.createElement('iframe'); f.title = names[p]; f.allow = 'fullscreen'; f.src = url(p); vb.replaceChildren(f); $$('[data-p]').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p)); };
 $$('[data-open]').forEach(b => b.onclick = () => { back = b; lenis?.stop(); root.style.overflow = 'hidden'; vw.showModal(); show(b.dataset.open); });
@@ -40,8 +40,8 @@ void main(){vec2 q=gl_FragCoord.xy/R;float a=R.x/R.y;vec2 p=vec2(q.x*a,q.y);floa
 vec2 c=vec2(a*mix(1.12,.75,mob)+.16*sin(t*.35),mix(-.3,-.34,mob)+.1*sin(t*.27+1.));vec2 v=p-c;float ang=atan(v.y,v.x);float d=length(v);
 float wob=.07*sin(ang*2.5+t*1.2)+.035*sin(ang*5.-t)+.015*sin(ang*9.+t*1.8);float d1=d+wob;float d2=d+wob*1.6+.02*sin(ang*3.5+t*1.4);float d3=d-wob*.9+.018*sin(ang*4.-t*1.2);
 float r1=mix(1.5,1.12,mob)+.08*sin(t*.7);float r2=mix(1.78,1.32,mob)+.09*sin(t*.55+1.7);float r3=mix(1.24,.95,mob)+.08*sin(t*.65+3.1);float k=mix(1.,.55,mob);
-float I=band(d1,r1,.06*k)*.95+band(d2,r2,.1*k)*.55+band(d3,r3,.14*k)*.4;I+=band(d1,r1,.34*k)*.24+band(d2,r2,.46*k)*.14;I*=mix(1.,.85,mob);I*=.72+.28*sin(ang*7.-t*1.6)*sin(ang*3.+t*.9)+.12;
-float m=smoothstep(.34,.66,q.y)*smoothstep(.95,.8,q.y)*smoothstep(.05,.5,q.x);m=mix(m,smoothstep(.5,.66,q.y)*smoothstep(.92,.82,q.y),mob);I*=m;
+float I=band(d1,r1,.06*k)*.95+band(d2,r2,.1*k)*.55+band(d3,r3,.14*k)*.4;I+=band(d1,r1,.34*k)*.24+band(d2,r2,.46*k)*.14;I*=mix(1.,.6,mob);I*=.72+.28*sin(ang*7.-t*1.6)*sin(ang*3.+t*.9)+.12;
+float m=smoothstep(.56,.78,q.y)*smoothstep(.98,.8,q.y)*.74*smoothstep(.05,.5,q.x);m=mix(m,smoothstep(.72,.84,q.y)*smoothstep(1.,.9,q.y),mob);I*=m;
 vec3 col=mix(BG,DEEP,smoothstep(0.,.35,I));col=mix(col,UV,smoothstep(.25,.75,I));col=mix(col,HI,smoothstep(.82,1.25,I));col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;gl_FragColor=vec4(col,1.);}`;
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }, pr = gl.createProgram();
   gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
