@@ -13,5 +13,8 @@ export function* warmUp(r, scene, cam) {
     yield;
   }
 }
+// Passa la mano al browser tra un passo e l'altro (setTimeout rallenta molto nelle schede in secondo piano)
+const breathe = () => new Promise(f => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); f(); }; c.port2.postMessage(0); });
+export const compile = (r, scene, cam) => Promise.race([r.compileAsync(scene, cam).catch(() => { }), new Promise(f => setTimeout(f, 4000))]);
 // Prima che la tela sia visibile: tela minuscola, un passo per volta
-export const steps = async (r, scene, cam) => { const d = r.getPixelRatio(); r.setPixelRatio(.01); for (const _ of warmUp(r, scene, cam)) await new Promise(f => setTimeout(f, 0)); r.setPixelRatio(d); };
+export const steps = async (r, scene, cam) => { await compile(r, scene, cam); const d = r.getPixelRatio(); r.setPixelRatio(.01); for (const _ of warmUp(r, scene, cam)) await breathe(); r.setPixelRatio(d); };

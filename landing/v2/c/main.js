@@ -110,7 +110,7 @@ const boot = async () => {
     return open;
   };
   /* gli shader si compilano prima del primo fotogramma, senza bloccare la pagina */
-  size(); await r.compileAsync(scene, cam).catch(() => { }); await steps(r, scene, cam);
+  size(); await steps(r, scene, cam);
   L = loop({ lenis, track, draw, cover: x => { const c = flows.some(([a, b]) => x > a + 2 && x + H < b - 2); if (c !== hid) { hid = c; $('#tags').style.visibility = c ? 'hidden' : 'visible'; } return c; } });
   addEventListener('resize', size); new ResizeObserver(size).observe($('main')); document.fonts.ready.then(() => { fonts = 1; size(); });
    window.__api = { track, scene, r, cam, p }; window.ready = true;

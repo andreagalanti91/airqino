@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { createProduct, studioEnv, explode } from './product.js';
 import { adapt } from './adapt.js';
-import { warmUp, steps } from './warm.js';
+import { warmUp, steps, compile } from './warm.js';
 import { ST, V, H, P, LEV, level, PK } from './data.js';
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, Q = Math.PI / 2;
 export const LIV = [
@@ -115,7 +115,7 @@ export async function createStage(labelUrl) {
     map(pi, h, sel) { selMap = sel; if (!map) buildMap(); map.pins.forEach((o, j) => { const l = level(pi, V[j][pi][h]); o.userData.c = l < 0 ? '#2447c8' : LEV[l].c; }); paint(pi, h); },
     turn(d) { angT = Math.max(-1.7, Math.min(.5, angT + d)); dirty = 4; }, st, _cur: () => cur,
   };
-  requestAnimationFrame(step); await r.compileAsync(scene, cam).catch(() => { }); await steps(r, scene, cam);
-  const idle = window.requestIdleCallback || (f => setTimeout(f, 300)); idle(async () => { if (!map) buildMap(); mc.position.set(0, 20, 25); mc.lookAt(0, 0, 0); await r.compileAsync(ms, mc).catch(() => { }); warm = warmUp(r, ms, mc); }, { timeout: 2500 });
+  requestAnimationFrame(step); await steps(r, scene, cam);
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 300)); idle(async () => { if (!map) buildMap(); mc.position.set(0, 20, 25); mc.lookAt(0, 0, 0); await compile(r, ms, mc); warm = warmUp(r, ms, mc); }, { timeout: 2500 });
   return api;
 }
