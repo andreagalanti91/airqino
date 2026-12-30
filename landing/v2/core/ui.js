@@ -33,15 +33,6 @@ export function setup({ pinned = false } = {}) {
   addEventListener('scroll', onS, { passive: true }); onS();
   const vid = $('#film video');
   if (vid && !still) new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!vid.src) vid.src = filmUrl; vid.play().catch(() => { }); } else vid.pause(); }, { rootMargin: '30% 0px' }).observe(vid);
-  const form = $('#form'), stat = $('#fstat');
-  const check = i => { const ok = i.checkValidity(); i.closest('.f').classList.toggle('bad', !ok); i.setAttribute('aria-invalid', !ok); return ok; };
-  $$('[required]', form).forEach(i => { i.addEventListener('blur', () => i.value && check(i)); i.addEventListener('input', () => i.closest('.f').classList.contains('bad') && check(i)); });
-  form.addEventListener('submit', e => {
-    e.preventDefault(); const bad = $$('[required]', form).filter(i => !check(i)); if (bad.length) { bad[0].focus(); return; }
-    const d = new FormData(form), body = `Ente o azienda: ${d.get('ente')}\nEmail: ${d.get('email')}\nDove: ${d.get('dove')}\nPunti da coprire: ${d.get('punti')}\n\n${d.get('msg')}`;
-    stat.textContent = 'Richiesta pronta. Controllala nella tua email e premi invia.';
-    location.href = `mailto:info@tea-group.it?subject=${encodeURIComponent('Richiesta preventivo AirQino')}&body=${encodeURIComponent(body)}`;
-  });
   return { lenis, goTo };
 }
 // Ciclo di disegno: la scena è funzione pura dello scorrimento, più un filo di inerzia per il tocco.
@@ -49,7 +40,7 @@ export function loop({ lenis, track, draw, cover }) {
   let spin = 0, sv = 0, drag = null, x = scrollY, tx = 0, ty = 0, px = 0, py = 0, lt = 0, last = -1, dirty = 3, live = false; const S = {};
   if (!still && matchMedia('(pointer:fine)').matches) addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; dirty = 2; }, { passive: true });
   /* Trascinando si gira la stazione; al rilascio torna da sola sul percorso dello scorrimento */
-  const free = e => !e.target.closest('a,button,input,textarea,label,form,p,h1,h2,h3,dl,li,article,.flow,footer,#nav') && !cover?.(scrollY);
+  const free = e => !e.target.closest('dialog,a,button,input,textarea,label,form,p,h1,h2,h3,dl,li,article,.flow,footer,#nav') && !cover?.(scrollY);
   addEventListener('pointerdown', e => { if (e.button || !free(e)) return; drag = { id: e.pointerId, x: e.clientX }; if (e.pointerType === 'mouse') { e.preventDefault(); document.documentElement.classList.add('grab'); } });
   addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const d = (e.clientX - drag.x) * .009; drag.x = e.clientX; spin += d; sv = d * 60; dirty = 2; }, { passive: true });
   const end = () => { if (!drag) return; drag = null; document.documentElement.classList.remove('grab'); spin -= Math.round(spin / (2 * Math.PI)) * 2 * Math.PI; }; addEventListener('pointerup', end); addEventListener('pointercancel', end);

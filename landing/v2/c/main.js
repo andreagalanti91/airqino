@@ -5,6 +5,7 @@ import { createTrack, col } from '../core/track.js';
 import { adapt } from '../core/adapt.js';
 import { steps, compile, warmUp } from '../core/warm.js';
 import { $, $$, GAS, LIVREE, setup, loop, still, mobile } from '../core/ui.js';
+import { createConfig } from './config.js';
 import labelUrl from '../assets/label-c.webp';
 import fallback from '../assets/outdoor2.webp';
 import dipinta from '../assets/dipinta.webp';
@@ -50,7 +51,7 @@ const track = createTrack([
   ['#contatto', .1, { x: .0, y: -.3, s: 1.02, ry: 56.28, rx: .1, rz: 0, sx: -1, sy: .5, gx: 0, ...alba }, { x: 0, y: .5, s: .7 }],
   ['#contatto', .9, { x: .02, y: -.24, s: 1.06, ry: 57.88, rx: .06 }, { x: 0, y: 1.7, s: .8 }],
 ], D);
-const { lenis } = setup({ pinned: true });
+const { lenis } = setup({ pinned: true }), cfg = createConfig({ lenis });
 
 /* Ombra di una persiana sul muro: la luce del sole passa da qui */
 function gobo() {
@@ -92,28 +93,29 @@ const boot = async () => {
     W = innerWidth; H = cv.clientHeight; const cap = light ? 1.75 : 2; dpr = base = Math.min(devicePixelRatio || 1, cap, Math.sqrt((light ? 2.2e6 : 5e6) / (W * H))); tune = adapt(ratio); r.setPixelRatio(dpr); r.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); track.measure(mobile()); build(); flows = $$('.flow').map(e => { const b = e.getBoundingClientRect(); return [b.top + scrollY, b.bottom + scrollY]; }); L?.wake(); }; size.again = () => { was = ''; size(); };
   const C = (c, S, k) => c.setRGB(S[k + 'R'], S[k + 'G'], S[k + 'B']); let L, tune, fonts = 0; const v = new THREE.Vector3();
   const draw = (S, t, { px, py, x, dt }) => {
+    const su = cfg.pre?.(S, dt, W, H);
     const hh = VH / 2, hw = hh * cam.aspect, fit = mobile() ? 1 : Math.min(1, W / H / 1.62);
     rig.position.set(S.x * hw, S.y * hh, 0); rig.scale.setScalar(S.s * fit); p.holder.rotation.set(S.rx + py * .08, S.ry + px * .22 * (1 - S.e), S.rz); rig.rotation.y = S.yw + px * .12 * S.e;
     explode(p.parts, S.e); p.root.position.y = -1.5 - S.ax; const open = S.e > .004; p.parts.core.visible = p.parts.fan.visible = open; p.parts.rotor.rotation.y = still ? 0 : t * 4;
-    zw = -1.55 * S.s * fit - .35 - S.back * fit; /* aperta e di traverso, la stazione occupa più profondità: il muro arretra quanto serve, a ogni larghezza */ { const a = Math.abs(rig.rotation.y) + Math.abs(S.rx), g = 1.52 * S.s * fit, need = (Math.tan(a) * (hw + g * Math.sin(a)) + g * Math.cos(a)) / (1 - hw * Math.tan(a) / 12) + .22; zw += (Math.min(zw, -need) - zw) * Math.min(1, S.e * 3.2); } wall.position.z = zw;
+    zw = -1.55 * S.s * fit - .35 - S.back * fit; /* aperta e di traverso, la stazione occupa più profondità: il muro arretra quanto serve, a ogni larghezza */ { const a = Math.abs(rig.rotation.y) + Math.abs(S.rx), g = 1.52 * S.s * fit, need = (Math.tan(a) * (hw + g * Math.sin(a)) + g * Math.cos(a)) / (1 - hw * Math.tan(a) / 12) + .22; zw += (Math.min(zw, -need) - zw) * Math.min(1, S.e * 3.2); } wall.position.z = zw; const vivo = su && cfg.post(S, dt, { W, H, zw, fit }), via = su ? 1 - cfg.e : 1;
     const dir = new THREE.Vector3(S.sx, S.sy, 1.15).normalize(); sun.target.position.set(rig.position.x + S.gx, rig.position.y, 0); sun.position.copy(sun.target.position).addScaledVector(dir, 30); C(sun.color, S, 'l'); sun.intensity = S.k; sun.target.updateMatrixWorld();
     C(amb.color, S, 'd'); amb.intensity = S.a * 1.25; scene.environmentIntensity = S.a * .72; scene.environmentRotation.y = S.ry * .16; C(wall.material.color, S, 'w');
     C(p.mats.top.color, S, 'c0'); C(p.mats.mid.color, S, 'c1'); C(p.mats.low.color, S, 'c2'); C(p.mats.dome.color, S, 'cd'); p.mats.probe.color.copy(p.mats.dome.color);
-    const u = 2 * (12 - zw) * TAN / H; for (const w of words) { const cy = w.cy - x; w.m.visible = cy > -w.h && cy < H + w.h; if (w.m.visible) { w.m.position.set((w.cx - W / 2) * u, (H / 2 - cy) * u, zw + .012); w.m.scale.set(w.w * u, w.h * u, 1); } }
+    const u = 2 * (12 - zw) * TAN / H; for (const w of words) { const cy = w.cy - x; w.m.visible = via > .01 && cy > -w.h && cy < H + w.h; w.m.material.opacity = via; if (w.m.visible) { w.m.position.set((w.cx - W / 2) * u, (H / 2 - cy) * u, zw + .012); w.m.scale.set(w.w * u, w.h * u, 1); } }
     if (!window.__snap) tune(dt); r.render(scene, cam);
     inside.style.opacity = Math.max(0, Math.min(1, S.e * 3 - .5)); const m = mobile(); PARTS.forEach((P, i) => {
       const el = tags[i]; if (S.e < .7) { if (el.style.opacity !== '0') el.style.opacity = 0; return; }
       v.set(0, P[3], 0); p.parts[P[0]].localToWorld(v); v.project(cam); const f = Math.abs(v.x);
       el.style.opacity = Math.max(0, Math.min(1, (.92 - f) * (m ? 3 : 4), ((m ? .4 : .7) - v.x) * (m ? 8 : 5))) * Math.min(1, (S.e - .7) * 4); el.style.transform = `translate3d(${(v.x * .5 + .5) * W}px,${H * (m ? .66 : .735)}px,0)`;
     });
-    return open;
+    return open && !cfg.on || vivo;
   };
   /* prima solo ciò che si vede in apertura; scheda e ventola, chiuse nella scocca, subito dopo */
   const hidden = [p.parts.core, p.parts.fan]; hidden.forEach(o => o.removeFromParent());
   size(); await steps(r, scene, cam);
-  L = loop({ lenis, track, draw, cover: x => { const c = flows.some(([a, b]) => x > a + 2 && x + H < b - 2); if (c !== hid) { hid = c; $('#tags').style.visibility = c ? 'hidden' : 'visible'; } return c; } });
+  L = loop({ lenis, track, draw, cover: x => { if (cfg.busy) return false; const c = flows.some(([a, b]) => x > a + 2 && x + H < b - 2); if (c !== hid) { hid = c; $('#tags').style.visibility = c ? 'hidden' : 'visible'; } return c; } });
   addEventListener('resize', size); new ResizeObserver(size).observe($('main')); document.fonts.ready.then(() => { fonts = 1; size(); });
-  window.__api = { track, scene, r, cam, p }; const root = document.documentElement;
+  window.__api = { track, scene, r, cam, p, cfg }; cfg.attach({ p, rig, scene, sun, cam, TAN, persiana: sun.map, wake: L.wake }); const root = document.documentElement;
   /* il 3D copre l'apertura solo quando ha già disegnato */
   const live = () => { root.classList.add('live'); setTimeout(() => root.classList.add('via'), 900); }; requestAnimationFrame(() => requestAnimationFrame(live));
   hidden.forEach(o => { o.visible = false; p.root.add(o); }); await compile(r, scene, cam);

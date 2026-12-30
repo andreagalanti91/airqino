@@ -1,5 +1,6 @@
 @import '@fontsource-variable/schibsted-grotesk/wght.css';
 @import '../core/base.css';
+@import './config.css';
 :root{--ink:#241c1a;--cream:#fbf4ea;--paper:#f4eee5;--brick:#8f3f22;--gx:clamp(20px,2.4vw,44px);--f:"Schibsted Grotesk Variable",Arial,sans-serif}
 body{font:400 clamp(16px,1.15vw,19px)/1.5 var(--f);color:var(--ink);background:#d9c9bd}
 h1,h2,h3{font-weight:500;letter-spacing:-.03em;line-height:1.02}h2{font-size:clamp(38px,5.2vw,96px)}h3{font-size:clamp(21px,1.7vw,30px);line-height:1.15;letter-spacing:-.02em}
