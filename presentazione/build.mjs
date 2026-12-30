@@ -8,9 +8,9 @@ const html=fs.readFileSync('src/index.html','utf8'),css=fs.readFileSync('src/sty
 const sub=(s,f)=>s.replace(/\{\{([\w.-]+)\}\}/g,(_,n)=>f(n));
 const prod={landing:'landing/dist/index.html',dashboard:'dashboard/dist/index.html',app:'presentazione/app/index.html'};
 // cartella
-fs.rmSync('dist',{recursive:true,force:true});for(const d of ['assets','prodotti'])fs.mkdirSync('dist/'+d,{recursive:true});
+fs.rmSync('dist',{recursive:true,force:true});for(const d of ['assets','landing','dashboard','app'])fs.mkdirSync('dist/'+d,{recursive:true});
 for(const f of fs.readdirSync(M))if(f!=='label.webp')fs.copyFileSync(`${M}/${f}`,'dist/assets/'+f);
-for(const k in prod)fs.copyFileSync(`${P}/${prod[k]}`,`dist/prodotti/${k}.html`);
+for(const k in prod)fs.copyFileSync(`${P}/${prod[k]}`,`dist/${k}/index.html`);
 fs.writeFileSync('dist/assets/style.css',sub(css,n=>n));fs.writeFileSync('dist/assets/main.js',js);
 fs.writeFileSync('dist/index.html',sub(html,n=>'assets/'+n).replace('<!--CSS-->','<link rel="stylesheet" href="assets/style.css">').replace('<!--JS-->','<script src="assets/main.js"></script>'));
 // file unico: ogni immagine una volta sola
@@ -19,5 +19,5 @@ const pre=`document.querySelectorAll('[data-from]').forEach(function(e){var o=do
 const ps=['landing','dashboard','app'].map(k=>`<script type="application/json" id="p-${k}">${JSON.stringify(fs.readFileSync(`${P}/${prod[k]}`,'utf8')).replace(/</g,'\\u003c')}</script>`).join('\n');
 one=one.replace('<!--CSS-->',()=>`<style>${sub(css,uri)}</style>`).replace('<!--JS-->',()=>`${ps}\n<script>${pre}</script>\n<script>${js}</script>`);
 fs.writeFileSync('airqino-presentazione.html',one);console.log((one.length/1e6).toFixed(1)+' MB');
-// configurazione di Vercel, da pubblicare insieme alla cartella
-fs.copyFileSync('vercel.json','dist/vercel.json');
+// GitHub Pages: pubblica i file così come sono
+fs.writeFileSync('dist/.nojekyll','');

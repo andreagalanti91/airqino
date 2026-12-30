@@ -22,7 +22,7 @@ const vid = $('.frame video'); new IntersectionObserver(([e]) => { if (still) re
 
 /* visore: i prodotti veri, a schermo intero */
 const vw = $('#viewer'), vb = $('#vbody'), names = { landing: 'Landing AirQino', dashboard: 'Dashboard AirQino', app: 'App AirQino' }, blobs = {}; let back;
-const url = p => { const s = document.getElementById('p-' + p); if (!s) return `prodotti/${p}.html`; return blobs[p] ??= URL.createObjectURL(new Blob([JSON.parse(s.textContent)], { type: 'text/html' })); };
+const url = p => { const s = document.getElementById('p-' + p); if (!s) return `${p}/index.html`; return blobs[p] ??= URL.createObjectURL(new Blob([JSON.parse(s.textContent)], { type: 'text/html' })); };
 const show = p => { const f = document.createElement('iframe'); f.title = names[p]; f.allow = 'fullscreen'; f.src = url(p); vb.replaceChildren(f); $$('[data-p]').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p)); };
 $$('[data-open]').forEach(b => b.onclick = () => { back = b; lenis?.stop(); root.style.overflow = 'hidden'; vw.showModal(); show(b.dataset.open); });
 $$('[data-p]').forEach(b => b.onclick = () => show(b.dataset.p));

@@ -22,6 +22,20 @@ cd ../presentazione && npm install && npm run build
 
 In `landing/` e `dashboard/`, `npm run dev` apre l'anteprima locale durante le modifiche. `presentazione/app/index.html` è l'anteprima dell'app, già costruita.
 
+## Online
+
+GitHub Pages pubblica il ramo `gh-pages`, che contiene solo `presentazione/dist`:
+
+- presentazione: https://andreagalanti91.github.io/airqino/
+- landing: https://andreagalanti91.github.io/airqino/landing/
+- dashboard: https://andreagalanti91.github.io/airqino/dashboard/
+
+Per aggiornare le pagine, dopo aver ricostruito e salvato le modifiche su `main`:
+
+```sh
+git push origin "$(git subtree split --prefix presentazione/dist main)":refs/heads/gh-pages
+```
+
 ## Dati
 
 Le misure, le stazioni e il Comune di "Borgo Arno" che compaiono in dashboard e app sono inventati. L'interno della stazione 3D è illustrativo.
