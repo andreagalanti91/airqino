@@ -19,3 +19,5 @@ const pre=`document.querySelectorAll('[data-from]').forEach(function(e){var o=do
 const ps=['landing','dashboard','app'].map(k=>`<script type="application/json" id="p-${k}">${JSON.stringify(fs.readFileSync(`${P}/${prod[k]}`,'utf8')).replace(/</g,'\\u003c')}</script>`).join('\n');
 one=one.replace('<!--CSS-->',()=>`<style>${sub(css,uri)}</style>`).replace('<!--JS-->',()=>`${ps}\n<script>${pre}</script>\n<script>${js}</script>`);
 fs.writeFileSync('airqino-presentazione.html',one);console.log((one.length/1e6).toFixed(1)+' MB');
+// configurazione di Vercel, da pubblicare insieme alla cartella
+fs.copyFileSync('vercel.json','dist/vercel.json');
