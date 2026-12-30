@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { createProduct, studioEnv, explode } from './product.js';
 import { adapt } from './adapt.js';
+import { warmUp, steps } from './warm.js';
 import { ST, V, H, P, LEV, level, PK } from './data.js';
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, Q = Math.PI / 2;
 export const LIV = [
@@ -67,7 +68,7 @@ export async function createStage(labelUrl) {
     lx.putImageData(d, 0, 0); hx.globalCompositeOperation = 'source-over'; hx.globalAlpha = 1; hx.drawImage(base, 0, 0); hx.globalCompositeOperation = 'multiply'; hx.globalAlpha = .62; hx.imageSmoothingQuality = 'high'; hx.drawImage(lo, 0, 0, 1024, 1024); hx.globalCompositeOperation = 'source-over'; hx.globalAlpha = 1; heat.needsUpdate = true; dirty = 4;
   };
   /* ---- stato ---- */
-  let tune = () => { }, warm = 0, host = null, mode = '', W = 1, Hh = 1, dirty = 4, spin = 0, vel = 0, drag = null, auto = -.35, lt = 0, ang = -.62, angT = -.62, api, cur = null, selMap = 0; const st = { open: 0, sensor: null, tone: '#2f9e6e' }, tv = new THREE.Vector3();
+  let tune = () => { }, warm = null, host = null, mode = '', W = 1, Hh = 1, dirty = 4, spin = 0, vel = 0, drag = null, auto = -.35, lt = 0, ang = -.62, angT = -.62, api, cur = null, selMap = 0; const st = { open: 0, sensor: null, tone: '#2f9e6e' }, tv = new THREE.Vector3();
   for (const k of ['dome', 'top', 'mid', 'low', 'probe', 'base']) p.mats[k].side = THREE.FrontSide;
   const col = {}; const setLiv = l => { [['top', l.r[0]], ['mid', l.r[1]], ['low', l.r[2]], ['dome', l.dome], ['probe', l.dome]].forEach(([k, c]) => col[k] = new THREE.Color(c)); dirty = 60; };
   setLiv(LIV[0]);
@@ -103,8 +104,8 @@ export async function createStage(labelUrl) {
     const q = st.sensor && SPOT[st.sensor]; halo.visible = !!q && s.foc > .6; if (halo.visible) { halo.position.set(q[0], st.sensor[0] === 'p' ? .625 : .365, q[1]); halo.scale.set(...(st.sensor[0] === 'p' ? [.295, .295, 1] : st.sensor === 'co2' ? [.36, .36, 1] : [.165, .165, 1])); halo.material.color.set(st.tone); }
     glow.color.set(st.tone);
     const B = 7 * s.s * (s.foc > .5 ? .5 : .36) * (1 + s.e * 2); if (Math.abs(key.shadow.camera.right - B) > .1) { Object.assign(key.shadow.camera, { left: -B, right: B, top: B, bottom: -B }); key.shadow.camera.updateProjectionMatrix(); }
-    /* prepara mappa e interno mentre la pagina è ferma: la mappa si disegna in un pixel, subito coperta dal prodotto nello stesso fotogramma */
-    if (warm) { warm = 0; mc.position.set(0, 20, 25); mc.lookAt(0, 0, 0); mc.updateMatrixWorld(); r.setScissorTest(true); r.setScissor(0, 0, 1, 1); r.render(ms, mc); r.setScissorTest(false); p.parts.core.visible = p.parts.fan.visible = true; }
+    /* prepara la mappa mentre si guarda il prodotto: un materiale per fotogramma, in un pixel che il prodotto copre subito dopo */
+    if (warm && warm.next().done) warm = null;
     r.render(scene, cam); if (api.onParts) api.onParts(mode === 'station' && st.open && !st.sensor && s.e > .5 ? PART.map(([k, y]) => { tv.set(0, y, 0); p.parts[k].localToWorld(tv); tv.project(cam); return [(tv.x * .5 + .5) * W, (-tv.y * .5 + .5) * Hh + s.s * 1.72 * Hh / VH]; }) : null); if (halo.visible) { halo.getWorldPosition(tv); tv.y += .0; tv.project(cam); api.onSensor?.([(tv.x * .5 + .5) * W, (-tv.y * .5 + .5) * Hh]); } else api.onSensor?.(null);
   };
   let vis = true; const io = new IntersectionObserver(es => vis = es[es.length - 1].isIntersecting);
@@ -114,7 +115,7 @@ export async function createStage(labelUrl) {
     map(pi, h, sel) { selMap = sel; if (!map) buildMap(); map.pins.forEach((o, j) => { const l = level(pi, V[j][pi][h]); o.userData.c = l < 0 ? '#2447c8' : LEV[l].c; }); paint(pi, h); },
     turn(d) { angT = Math.max(-1.7, Math.min(.5, angT + d)); dirty = 4; }, st, _cur: () => cur,
   };
-  requestAnimationFrame(step); await r.compileAsync(scene, cam).catch(() => { });
-  const idle = window.requestIdleCallback || (f => setTimeout(f, 300)); idle(async () => { if (!map) buildMap(); await r.compileAsync(ms, mc).catch(() => { }); idle(() => warm = 1, { timeout: 1500 }); }, { timeout: 2500 });
+  requestAnimationFrame(step); await r.compileAsync(scene, cam).catch(() => { }); await steps(r, scene, cam);
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 300)); idle(async () => { if (!map) buildMap(); mc.position.set(0, 20, 25); mc.lookAt(0, 0, 0); await r.compileAsync(ms, mc).catch(() => { }); warm = warmUp(r, ms, mc); }, { timeout: 2500 });
   return api;
 }

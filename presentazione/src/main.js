@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import Lenis from 'lenis';
 import { adapt } from './adapt.js';
+import { steps } from './warm.js';
 import { createProduct, studioEnv, explode } from './product.js';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
@@ -67,7 +68,7 @@ onLoad(() => idle(async () => {
     draw(q, m, dt) { tune(dt); const e = .085 * ss(.16, .36, q) * (1 - ss(.5, .74, q)); explode(p.parts, e); p.parts.core.visible = p.parts.fan.visible = e > .003;
       const s = (m ? .62 : 1) * mix(1.12, .74, ss(.12, .7, q)) * Math.min(1, cam.aspect * (m ? 2.1 : .8)); rig.scale.setScalar(s); rig.position.y = VH * mix(-.5, m ? -.05 : -.235, ss(-.1, .2, q)); rig.position.y = mix(rig.position.y, VH * (m ? -.06 : -.225), ss(.2, .7, q));
       p.holder.rotation.set(.1, -.9 + q * 5.6, 0); r.render(scene, cam); } };
-  s3.size(); await r.compileAsync(scene, cam).catch(() => { }); s3.draw(.45, innerWidth < 997, 0); st = s3; dirty = 2;
+  s3.size(); await r.compileAsync(scene, cam).catch(() => { }); await steps(r, scene, cam); s3.draw(.45, innerWidth < 997, 0); st = s3; dirty = 2;
 }, { timeout: 1500 }));
 
 /* un solo ciclo, tutto legato allo scorrimento */
