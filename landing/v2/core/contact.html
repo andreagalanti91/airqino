@@ -1,0 +1,15 @@
+<div class="contact">
+  <div class="c-copy"><h2>Dove vuoi misurare?</h2>
+    <p class="lead">Raccontaci il posto. TEA Group ti risponde con una configurazione e un preventivo.</p>
+    <address>TEA Group S.p.a.<br>Via Giacomo Matteotti 6, 50058 Signa (Firenze)<br><a href="tel:+390558769007">+39 055 8769007</a><br><a href="mailto:info@tea-group.it">info@tea-group.it</a></address></div>
+  <form id="form" novalidate>
+    <fieldset><legend>Dove</legend><div class="opts">
+      <label><input type="radio" name="dove" value="Città o quartiere" checked><span>Città</span></label><label><input type="radio" name="dove" value="Scuola o edificio"><span>Scuola o edificio</span></label><label><input type="radio" name="dove" value="Industria o porto"><span>Industria o porto</span></label><label><input type="radio" name="dove" value="Agricoltura"><span>Agricoltura</span></label></div></fieldset>
+    <label class="f">Quanti punti vuoi coprire<input name="punti" type="number" min="1" max="999" inputmode="numeric" value="3"></label>
+    <label class="f">Ente o azienda<input name="ente" autocomplete="organization" required><em class="err">Scrivi il nome dell’ente o dell’azienda.</em></label>
+    <label class="f">La tua email<input name="email" type="email" autocomplete="email" required><em class="err">Serve un indirizzo valido, per esempio nome@comune.it.</em></label>
+    <label class="f">Cosa vuoi sapere<textarea name="msg" rows="3"></textarea></label>
+    <button class="btn" type="submit">Prepara la richiesta</button>
+    <p class="note" role="status" id="fstat">Si apre la tua email con il testo già scritto.</p>
+  </form>
+</div>

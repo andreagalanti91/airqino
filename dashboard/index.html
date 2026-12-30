@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>AirQino, dashboard della rete</title><meta name="description" content="Prototipo della dashboard AirQino, con dati di esempio.">
+<!--icon--></head><body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<header id="top"><a class="brand" href="#panoramica" aria-label="AirQino, panoramica"><img src="./assets/logo.webp" alt="AirQino" width="604" height="286"></a>
+<nav aria-label="Principale"><a href="#panoramica">Panoramica</a><a href="#mappa">Mappa</a><a href="#stazione">Stazione</a><a href="#analisi">Analisi</a><a href="#avvisi">Avvisi</a></nav>
+<div class="tools"><span class="demo">Dati di esempio</span><button class="ic" id="bs" aria-label="Cerca stazioni e pagine"><svg><use href="#i-search"/></svg></button><button class="ic" id="bn" aria-label="Notifiche" aria-expanded="false"><svg><use href="#i-bell"/></svg><i class="nd"></i></button><span class="av" title="Comune di Borgo Arno">BA</span></div></header>
+<main id="main" tabindex="-1">
+<div class="head"><div><h1 id="title">Panoramica</h1><p id="sub"></p></div>
+<div class="filters"><label class="sel" id="f-st"><span class="vh">Stazione</span><svg><use href="#i-pin"/></svg><select id="st"></select></label><label class="sel" id="f-pol"><span class="vh">Inquinante</span><select id="pol"></select></label><div class="seg" id="per" role="group" aria-label="Periodo"></div><button class="btn" id="csv">Esporta CSV <svg><use href="#i-down"/></svg></button></div></div>
+<section class="view" id="v-panoramica"></section><section class="view" id="v-mappa" hidden></section><section class="view" id="v-stazione" hidden></section><section class="view" id="v-analisi" hidden></section><section class="view" id="v-avvisi" hidden></section>
+<p class="foot">Prototipo con dati inventati. “Borgo Arno” e le stazioni sono nomi di fantasia. Livelli dell’<a href="https://airindex.eea.europa.eu/AQI" target="_blank" rel="noopener">indice europeo</a>, limiti 2030 del D.Lgs. 229/2026.</p>
+</main>
+<div id="tip" role="status" aria-live="polite"></div><div id="pop" hidden></div>
+<dialog id="dlg" aria-labelledby="dlg-t"><div class="dh"><h2 id="dlg-t"></h2><button class="ic" id="dlg-x" aria-label="Chiudi"><svg><use href="#i-x"/></svg></button></div><div class="db"></div></dialog>
+<dialog id="cmd" aria-label="Cerca"><input id="q" type="text" placeholder="Cerca una stazione o una pagina" autocomplete="off" aria-label="Cerca"><ul id="res"></ul></dialog>
+<script type="module" src="./src/main.js"></script></body></html>

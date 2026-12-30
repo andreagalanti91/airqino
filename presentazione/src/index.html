@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AirQino, dal design al codice · Andrea Galanti</title>
+<meta name="description" content="Proposta di redesign per AirQino: landing, dashboard e app da provare in un solo posto.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0b'/%3E%3Ctext x='5' y='22' font-family='Inter,Arial' font-size='18' fill='%23fff'%3EA%3C/text%3E%3Ctext x='17' y='22' font-family='Georgia,serif' font-style='italic' font-size='18' fill='%23a597ff'%3Eg%3C/text%3E%3C/svg%3E">
+<!--CSS-->
+</head>
+<body>
+<a class="skip" href="#landing">Vai ai prodotti</a>
+
+<header class="head" id="top-bar">
+  <a class="name" href="#inizio">Andrea Galanti<span class="sub">AI Product Designer · Team lead</span></a>
+  <div class="head-r">
+    <nav class="nav" aria-label="Sezioni"><a href="#landing">Landing</a><a href="#dashboard">Dashboard</a><a href="#app">App</a><a href="#progetto">Progetto</a></nav>
+    <a class="btn outline sm" href="#contatti">Parliamone</a>
+  </div>
+</header>
+
+<main>
+<section class="intro wrap" id="inizio">
+  <canvas class="waves" id="waves" aria-hidden="true"></canvas>
+  <h1 id="headline">AirQino, dal <em>design</em> al codice.</h1>
+  <div class="lead-foot">
+    <p class="for">Proposta di redesign per TEA Group<br><span>Dicembre 2026</span></p>
+    <p class="bio">Sono Andrea Galanti, product designer. Lavoro dove si incontrano design, codice e AI, dal 2013, con aziende come TeamSystem, Autogrill, Unicoop, De’ Longhi, THUN e Sky. Vengo dallo sviluppo: disegno i prodotti e porto le interfacce fino al codice.</p>
+  </div>
+</section>
+
+<section class="stage" id="stage" aria-labelledby="stage-t">
+  <div class="pin">
+    <div class="glow" aria-hidden="true"></div>
+    <h2 class="big" id="stage-t"><span>Una stazione,</span> <span id="st2">tre <em>schermi.</em></span></h2>
+    <img class="scr s-land" src="{{landing.webp}}" alt="La landing di AirQino" width="1280" height="800">
+    <img class="scr s-dash" src="{{panoramica.webp}}" alt="La dashboard di AirQino" width="1600" height="1000">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <img class="still" id="still" src="{{stazione3d.webp}}" alt="La stazione AirQino Outdoor" hidden>
+    <img class="scr s-app" src="{{app-3.webp}}" alt="L’app di AirQino" width="603" height="1311">
+  </div>
+</section>
+
+<section class="chap wrap" id="landing">
+  <div class="chap-h">
+    <h2 class="big rv">Il prodotto al <em>centro.</em></h2>
+    <div class="side rv"><p>La landing segue AirQino per una giornata intera, dall’alba alla notte. Mentre scorri, la stazione in 3D ruota, si smonta pezzo per pezzo e mostra cosa misura. In fondo c’è la richiesta di preventivo.</p>
+    <button class="btn solid" data-open="landing">Prova la landing</button></div>
+  </div>
+  <button class="frame grow" data-open="landing" aria-label="Apri la landing a schermo intero"><video muted loop playsinline preload="metadata" poster="{{landing.webp}}" width="1280" height="800"><source src="{{landing.mp4}}" type="video/mp4"></video></button>
+  <ul class="facts">
+    <li class="rv"><h3>Com’è fatta</h3><p>La stazione si smonta lungo lo schermo, dalla base al cappello.</p></li>
+    <li class="rv"><h3>Cosa misura</h3><p>Sette inquinanti e gas, più temperatura e umidità, visti da vicino sulla scheda.</p></li>
+    <li class="rv"><h3>Vai all’applicazione</h3><p>Il pulsante resta sempre visibile e apre la piattaforma dei dati.</p></li>
+  </ul>
+</section>
+
+<section class="chap wrap" id="dashboard">
+  <div class="chap-h">
+    <h2 class="big rv">Dalla rete al singolo <em>sensore.</em></h2>
+    <div class="side rv"><p>La dashboard è lo strumento di chi gestisce le stazioni. Si parte dalla situazione generale e si arriva alla singola misura in un paio di clic.</p>
+    <button class="btn solid" data-open="dashboard">Prova la dashboard</button></div>
+  </div>
+  <div class="dash">
+    <div class="tabs" role="tablist" aria-label="Pagine della dashboard" aria-orientation="vertical">
+      <button role="tab" id="t0" aria-controls="dp" aria-selected="true"><b>Panoramica</b><span>Inquinanti, stazioni e limiti 2030 nella stessa pagina.</span></button>
+      <button role="tab" id="t1" aria-controls="dp" aria-selected="false" tabindex="-1"><b>Mappa</b><span>La città in 3D, con le ultime 24 ore da scorrere.</span></button>
+      <button role="tab" id="t2" aria-controls="dp" aria-selected="false" tabindex="-1"><b>Stazione</b><span>Il prodotto montato, smontato e sensore per sensore.</span></button>
+      <button role="tab" id="t3" aria-controls="dp" aria-selected="false" tabindex="-1"><b>Analisi</b><span>Un anno giorno per giorno e le ore più critiche.</span></button>
+      <button role="tab" id="t4" aria-controls="dp" aria-selected="false" tabindex="-1"><b>Avvisi</b><span>Soglie da regolare e registro dei superamenti.</span></button>
+    </div>
+    <div class="shots" id="dp" role="tabpanel" aria-labelledby="t0">
+      <img class="on" src="{{panoramica.webp}}" alt="Pagina Panoramica" width="1600" height="1000">
+      <img src="{{mappa.webp}}" alt="Pagina Mappa" width="1600" height="1000">
+      <img src="{{stazione.webp}}" alt="Pagina Stazione" width="1600" height="1000">
+      <img src="{{analisi.webp}}" alt="Pagina Analisi" width="1600" height="1000">
+      <img src="{{avvisi.webp}}" alt="Pagina Avvisi" width="1600" height="1000">
+    </div>
+  </div>
+  <p class="cap">Dati di esempio. Borgo Arno è un Comune di fantasia.</p>
+</section>
+
+<section class="appx" id="app">
+  <div class="apin">
+    <div class="chap-h wrap">
+      <h2 class="big rv">Il colore dice com’è l’<em>aria.</em></h2>
+      <div class="side rv"><p>Lo sfondo dell’app segue i livelli dell’indice europeo: si capisce la situazione prima ancora di leggere un numero.</p>
+      <button class="btn solid" data-open="app">Guarda l’app</button></div>
+    </div>
+    <div class="strip" id="strip" role="group" aria-label="Le otto schermate dell’app"><ul>
+      <li><img src="{{app-2.webp}}" alt="Schermata della stazione, sfondo verde" width="603" height="1311"><p>La stazione adesso</p></li>
+      <li><img src="{{app-3.webp}}" alt="Schermata di allerta, sfondo rosso" width="603" height="1311"><p>Quando un valore sale</p></li>
+      <li><img src="{{app-4.webp}}" alt="Schermata della scuola, sfondo turchese" width="603" height="1311"><p>Una risposta per tutti</p></li>
+      <li><img src="{{app-1.webp}}" alt="Schermata della rete con mappa 3D" width="603" height="1311"><p>Tutta la rete</p></li>
+      <li><img src="{{app-5.webp}}" alt="Schermata delle ultime 24 ore" width="603" height="1311"><p>Le ultime 24 ore</p></li>
+      <li><img src="{{app-7.webp}}" alt="Schermata con la stazione smontata" width="603" height="1311"><p>Dentro la stazione</p></li>
+      <li><img src="{{app-6.webp}}" alt="Schermata per creare un avviso, sfondo ocra" width="603" height="1311"><p>Un avviso su misura</p></li>
+      <li><img src="{{app-8.webp}}" alt="Schermata per aggiungere una stazione" width="603" height="1311"><p>Una nuova stazione</p></li>
+    </ul></div>
+    <p class="cap wrap">Dati di esempio.</p>
+  </div>
+</section>
+
+<section class="chap wrap" id="sistema">
+  <div class="chap-h">
+    <h2 class="big rv">Una sola <em>famiglia.</em></h2>
+    <div class="side rv"><p>Stesso modello 3D, stessi dati, stessi colori. Alle 17:00 la stazione ferroviaria segna 67: chi è in ufficio e chi è per strada vedono lo stesso numero, con lo stesso rosso.</p></div>
+  </div>
+  <div class="fam">
+    <figure class="f-tab rv"><div><img src="{{tabella.webp}}" alt="Tabella delle stazioni nella dashboard: Stazione ferroviaria, livello scarsa, NO₂ 67" loading="lazy"><i class="mark" aria-hidden="true"></i></div><figcaption>Nella dashboard</figcaption></figure>
+    <figure class="f-app rv"><img src="{{app-3-crop.webp}}" alt="App: Stazione ferroviaria, livello scarsa, 67 µg/m³ di NO₂" loading="lazy"><figcaption>Nell’app</figcaption></figure>
+  </div>
+  <ul class="scale rv" aria-label="Scala colori comune, livelli dell’indice europeo">
+    <li style="--c:#2FB3B0">Buona</li><li style="--c:#2F9E6E">Discreta</li><li style="--c:#E0A62B">Moderata</li><li style="--c:#DF5138">Scarsa</li><li style="--c:#96163F">Molto scarsa</li><li style="--c:#6D2A86">Estremamente scarsa</li>
+  </ul>
+</section>
+
+<section class="chap wrap" id="progetto">
+  <h2 class="big rv">Il <em>progetto.</em></h2>
+  <ul class="works">
+    <li class="rv"><b>Landing</b><span>Redesign e sviluppo</span><span>Prototipo funzionante, desktop e telefono</span><button class="btn outline sm" data-open="landing" aria-label="Apri la landing">Apri</button></li>
+    <li class="rv"><b>Dashboard</b><span>Redesign e sviluppo</span><span>Prototipo navigabile, cinque pagine</span><button class="btn outline sm" data-open="dashboard" aria-label="Apri la dashboard">Apri</button></li>
+    <li class="rv"><b>App</b><span>Design</span><span>Otto schermate di presentazione</span><button class="btn outline sm" data-open="app" aria-label="Apri l’app">Apri</button></li>
+  </ul>
+  <p class="cap">Il modello 3D è ricostruito dalle foto pubbliche e l’interno è illustrativo. I dati di dashboard e app sono inventati per la presentazione.</p>
+</section>
+
+<section class="chap wrap" id="lavori">
+  <h2 class="big rv">Lavori <em>vicini.</em></h2>
+  <ul class="works past">
+    <li class="rv"><span>2026</span><b>Fatture in Cloud</b><span>Design system, sito</span></li>
+    <li class="rv"><span>2025</span><b>TeamSystem</b><span>Design system, sito</span></li>
+    <li class="rv"><span>2024</span><b>Acquedotto del Fiora</b><span>Design system, sito</span></li>
+    <li class="rv"><span>2024</span><b>AWorld</b><span>App iOS e Android</span></li>
+    <li class="rv"><span>2023</span><b>Estra</b><span>App iOS e Android</span></li>
+    <li class="rv"><span>2021</span><b>Aryel</b><span>App, dashboard, sito</span></li>
+    <li class="rv"><span>2020</span><b>Banca Monte dei Paschi di Siena</b><span>Dashboard</span></li>
+  </ul>
+</section>
+</main>
+
+<footer class="end wrap" id="contatti">
+  <div class="endlight" aria-hidden="true"></div>
+  <h2 class="huge rv"><em>Parliamone.</em></h2>
+  <div class="end-r">
+    <a class="btn solid" href="mailto:info@andreagalanti.it?subject=AirQino">info@andreagalanti.it</a>
+    <p><a href="https://www.linkedin.com/in/andreagalanti/" target="_blank" rel="noopener">LinkedIn</a><a href="https://dribbble.com/andreagalanti" target="_blank" rel="noopener">Dribbble</a><a href="https://www.instagram.com/andreagalanti/" target="_blank" rel="noopener">Instagram</a></p>
+  </div>
+  <p class="legal"><span>© Andrea Galanti · AI Product Designer</span><span>P.IVA 01409850524</span></p>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-label="Prodotto a schermo intero">
+  <div class="vbar">
+    <div class="seg" role="group" aria-label="Prodotto"><button data-p="landing">Landing</button><button data-p="dashboard">Dashboard</button><button data-p="app">App</button></div>
+    <div class="vr"><div class="seg wsw" role="group" aria-label="Larghezza"><button data-w="full" aria-pressed="true">Desktop</button><button data-w="phone" aria-pressed="false">Telefono</button></div>
+    <button class="btn solid sm" id="vclose">Chiudi</button></div>
+  </div>
+  <div class="vbody" id="vbody"></div>
+</dialog>
+<!--JS-->
+</body>
+</html>

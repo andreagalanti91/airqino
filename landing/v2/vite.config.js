@@ -1,0 +1,5 @@
+import { viteSingleFile } from 'vite-plugin-singlefile'; import fs from 'fs';
+const v = process.env.V || 'c', rd = f => { const own = new URL(f.replace('.html', `-${v}.html`), import.meta.url); return fs.readFileSync(fs.existsSync(own) ? own : new URL(f, import.meta.url), 'utf8'); };
+export default { root: new URL('./' + v, import.meta.url).pathname, server: { fs: { allow: [new URL('..', import.meta.url).pathname] } },
+  plugins: [{ name: 'parts', transformIndexHtml: { order: 'pre', handler: h => h.replace('<!--film-->', rd('./core/film.html')).replace('<!--fiducia-->', rd('./core/fiducia.html')).replace('<!--flow-->', rd('./core/flow.html')).replace('<!--contact-->', rd('./core/contact.html')).replace('<!--footer-->', rd('./core/footer.html')).replace('<!--icon-->', `<link rel="icon" href="data:image/png;base64,${fs.readFileSync(new URL('./assets/icon.png', import.meta.url)).toString('base64')}">`) } }, viteSingleFile()],
+  build: { outDir: '../../dist', emptyOutDir: true, assetsInlineLimit: 1e8, cssCodeSplit: false, chunkSizeWarningLimit: 9000 } };

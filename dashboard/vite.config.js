@@ -1,0 +1,2 @@
+import { viteSingleFile } from 'vite-plugin-singlefile'; import fs from 'fs';
+export default { plugins: [{ name: 'i', transformIndexHtml: { order: 'pre', handler: h => h.replace('<!--icon-->', `<link rel="icon" href="data:image/png;base64,${fs.readFileSync('assets/icon.png').toString('base64')}">`) } }, viteSingleFile()], resolve: { preserveSymlinks: true }, build: { assetsInlineLimit: 1e8, chunkSizeWarningLimit: 9000 } };
