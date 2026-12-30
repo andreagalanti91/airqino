@@ -147,8 +147,8 @@ export function createConfig({ lenis }) {
   }
 
   /* ---------- scena ---------- */
-  api.attach = ({ p, rig, scene, sun, cam, TAN, persiana, wake: w }) => {
-    wake = w; const VH = 24 * TAN; let made = false, mute = true, T = {}, C = null, sup = {}, copie = [], anelli, tags, luci = { citta: persiana }, ombraOra = 'citta', cala = 1, apre = 0, muro = null, terra, casa;
+  api.attach = ({ p, scalda: prova, rig, scene, sun, cam, TAN, persiana, wake: w }) => {
+    wake = w; const VH = 24 * TAN; let made = false, caldo = false, mute = true, T = {}, C = null, sup = {}, copie = [], anelli, tags, luci = { citta: persiana }, ombraOra = 'citta', cala = 1, apre = 0, muro = null, terra, casa;
     const parti = ['base', 'dome', 'low', 'mid', 'top', 'probe'], M = p.mats, y0 = {}, gasY = {}; [...parti, 'fan', 'core', 'pm', 'co2'].forEach(n => y0[n] = p.parts[n].userData.home.y);
     const mesh = (g, geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; g.add(m); return m; };
     const supporti = () => {
@@ -187,7 +187,9 @@ export function createConfig({ lenis }) {
       const cl = CLIMA[st.luogo], l = LIVREE[st.col];
       return { x: ((R.x - W / 2) * u + b[1] * s * -1) / hw, y: ((H / 2 - (t + R.b) / 2) * u - ((y[0] + y[1]) / 2 - 1.5) * s) / hh, s: s / fit, rx: P.rx, ry: P.ry, rz: 0, yw: 0, ax: 0, e: 0, back: Math.max(0, (deep - 1.55) * s) / fit, sx: -.78, sy: .62, gx: 0, ...cl, ...col('c0', l.r[0]), ...col('c1', l.r[1]), ...col('c2', l.r[2]), ...col('cd', l.dome) };
     };
-    g3 = { apri() { prepara(); spazio(); mute = true; } };
+    /* i pezzi nuovi passano dalla scheda grafica uno per volta, mentre la stazione sta ancora arrivando in posizione */
+    const scalda = async () => { if (caldo) return; const nuovi = [...Object.values(copie[0].s), terra, muro, ...Object.values(anelli).map(a => a.r)]; nuovi.forEach(o => o.visible = false); await prova(nuovi); caldo = true; wake(); };
+    g3 = { apri() { const nuovo = !made; prepara(); spazio(); mute = true; if (nuovo) scalda(); } };
     if (api.on) g3.apri();
 
     /* prima del disegno: fonde la posa della pagina con quella del configuratore */
@@ -207,13 +209,13 @@ export function createConfig({ lenis }) {
     api.post = (S, dt, { W, H, zw, fit }) => {
       const q = still ? 1 : 1 - Math.exp(-dt * 5.2), k = api.e || 0, up = apre * 2.3; let moto = false; const D = (o, n, v) => { const z = damp(o[n], v, q); if (z !== o[n]) moto = true; o[n] = z; };
       ['dome', 'low', 'mid', 'top', 'probe', 'fan'].forEach(n => p.parts[n].position.y += up); if (apre > .002) p.parts.core.visible = p.parts.fan.visible = true;
-      const vis = api.on ? (piu() ? mostrate() : 1) : 0, ks = { palo: +(st.su === 'Palo' || st.su === 'Da decidere'), tetto: +(st.su === 'Tetto'), muretto: +(st.su === 'Muretto'), sole: +(st.en === 'Pannello solare' && (passo === 'energia' || passo === 'richiesta' && mostrate() < 3)) };
-      copie.sk ??= { palo: 0, tetto: 0, muretto: 0, sole: 0 }; const sk = copie.sk; for (const n in ks) D(sk, n, api.on ? ks[n] : 0); terra.visible = sk.tetto > .003; terra.position.y = -(1 - sk.tetto) * 6; terra.rotation.x = p.holder.rotation.x; casa.color.setRGB(S.wR, S.wG, S.wB).multiplyScalar(1.12);
+      const vis = api.on ? (piu() && caldo ? mostrate() : 1) : 0, ks = { palo: +(st.su === 'Palo' || st.su === 'Da decidere'), tetto: +(st.su === 'Tetto'), muretto: +(st.su === 'Muretto'), sole: +(st.en === 'Pannello solare' && (passo === 'energia' || passo === 'richiesta' && mostrate() < 3)) };
+      copie.sk ??= { palo: 0, tetto: 0, muretto: 0, sole: 0 }; const sk = copie.sk; for (const n in ks) D(sk, n, api.on && caldo ? ks[n] : 0); terra.visible = sk.tetto > .003; terra.position.y = -(1 - sk.tetto) * 6; terra.rotation.x = p.holder.rotation.x; casa.color.setRGB(S.wR, S.wG, S.wB).multiplyScalar(1.12);
       copie.forEach((c, i) => { D(c, 'k', i < vis ? 1 : 0); for (const n in c.s) { const g = c.s[n]; g.visible = sk[n] > .003 && k > .01; g.position.y = -(1 - sk[n]) * (n === 'sole' ? 5 : 9) - (1 - k) * 6; } if (!i) return; c.g.visible = c.k > .004; c.g.position.y = -(1 - c.k) * 9; c.h.rotation.copy(p.holder.rotation); });
-      for (const n in anelli) { const a = anelli[n], si = n === 'pm' ? st.mis.has('PM2.5') || st.mis.has('PM10') : st.mis.has(n); D(a, 'k', si && apre > .5 ? 1 : 0); a.o.forEach((o, i) => o.position.y = a.y[i] + a.k * .13); a.r.scale.setScalar(Math.max(.001, a.k)); a.r.visible = a.k > .01; }
+      for (const n in anelli) { const a = anelli[n], si = n === 'pm' ? st.mis.has('PM2.5') || st.mis.has('PM10') : st.mis.has(n); D(a, 'k', si && apre > .5 ? 1 : 0); a.o.forEach((o, i) => o.position.y = a.y[i] + a.k * .13); a.r.scale.setScalar(Math.max(.001, a.k)); a.r.visible = caldo && a.k > .01; }
       /* parola */
       const w = muro.userData, t = !api.on || passo === 'misure' ? '' : passo === 'stazioni' ? (st.boh ? 'Rete' : String(st.n)) : passo === 'energia' ? (st.en === 'Pannello solare' ? 'Sole' : '220 V') : passo === 'colore' ? LIVREE[st.col].n : passo === 'richiesta' ? citta() || 'AirQino' : citta() || luogo().n;
-      if (t !== w.t) { D(w, 'k', 0); if (w.k < .04 || still) { w.k = 0; if (t) parola(t); else w.t = ''; moto = true; } } else if (t) D(w, 'k', 1); muro.visible = w.k > .01 && !!w.t; muro.material.opacity = w.k * k;
+      if (t !== w.t) { D(w, 'k', 0); if (w.k < .04 || still) { w.k = 0; if (t) parola(t); else w.t = ''; moto = true; } } else if (t && caldo) D(w, 'k', 1); muro.visible = caldo && w.k > .01 && !!w.t; muro.material.opacity = w.k * k;
       if (muro.visible) { const u = 2 * (12 - zw) * TAN / H, h = Math.min((R.b - R.t) * (R.m ? .5 : .5), R.w * .94 / w.a), y = R.t + (R.m ? .33 : .19) * (R.b - R.t); muro.scale.set(h * w.a * u, h * u, 1); muro.position.set((R.x - W / 2) * u, (H / 2 - y) * u, zw + .014); }
       etichette(W, H, dt); api.moto ||= moto; return api.moto;
     };

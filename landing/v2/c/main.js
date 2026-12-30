@@ -102,7 +102,7 @@ const boot = async () => {
     C(amb.color, S, 'd'); amb.intensity = S.a * 1.25; scene.environmentIntensity = S.a * .72; scene.environmentRotation.y = S.ry * .16; C(wall.material.color, S, 'w');
     C(p.mats.top.color, S, 'c0'); C(p.mats.mid.color, S, 'c1'); C(p.mats.low.color, S, 'c2'); C(p.mats.dome.color, S, 'cd'); p.mats.probe.color.copy(p.mats.dome.color);
     const u = 2 * (12 - zw) * TAN / H; for (const w of words) { const cy = w.cy - x; w.m.visible = via > .01 && cy > -w.h && cy < H + w.h; w.m.material.opacity = via; if (w.m.visible) { w.m.position.set((w.cx - W / 2) * u, (H / 2 - cy) * u, zw + .012); w.m.scale.set(w.w * u, w.h * u, 1); } }
-    if (!window.__snap) tune(dt); r.render(scene, cam);
+    if (!window.__snap && !coda) tune(dt); if (coda) { if (coda.next().done) { coda = null; finita(); } L.wake(); } r.render(scene, cam);
     inside.style.opacity = Math.max(0, Math.min(1, S.e * 3 - .5)); const m = mobile(); PARTS.forEach((P, i) => {
       const el = tags[i]; if (S.e < .7) { if (el.style.opacity !== '0') el.style.opacity = 0; return; }
       v.set(0, P[3], 0); p.parts[P[0]].localToWorld(v); v.project(cam); const f = Math.abs(v.x);
@@ -110,16 +110,17 @@ const boot = async () => {
     });
     return open && !cfg.on || vivo;
   };
+  /* Il riscaldamento disegna un solo pixel: va fatto nello stesso fotogramma del disegno vero, subito prima, altrimenti la tela resta vuota */
+  let coda = null, finita; const scalda = async pezzi => { await compile(r, scene, cam); await new Promise(f => { finita = f; coda = warmUp(r, scene, cam, pezzi); L.wake(); }); };
   /* prima solo ciò che si vede in apertura; scheda e ventola, chiuse nella scocca, subito dopo */
   const hidden = [p.parts.core, p.parts.fan]; hidden.forEach(o => o.removeFromParent());
   size(); await steps(r, scene, cam);
   L = loop({ lenis, track, draw, cover: x => { if (cfg.busy) return false; const c = flows.some(([a, b]) => x > a + 2 && x + H < b - 2); if (c !== hid) { hid = c; $('#tags').style.visibility = c ? 'hidden' : 'visible'; } return c; } });
   addEventListener('resize', size); new ResizeObserver(size).observe($('main')); document.fonts.ready.then(() => { fonts = 1; size(); });
-  window.__api = { track, scene, r, cam, p, cfg }; cfg.attach({ p, rig, scene, sun, cam, TAN, persiana: sun.map, wake: L.wake }); const root = document.documentElement;
+  window.__api = { track, scene, r, cam, p, cfg }; cfg.attach({ p, scalda, rig, scene, sun, cam, TAN, persiana: sun.map, wake: L.wake }); const root = document.documentElement;
   /* il 3D copre l'apertura solo quando ha già disegnato */
   const live = () => { root.classList.add('live'); setTimeout(() => root.classList.add('via'), 900); }; requestAnimationFrame(() => requestAnimationFrame(live));
-  hidden.forEach(o => { o.visible = false; p.root.add(o); }); await compile(r, scene, cam);
-  for (const _ of warmUp(r, scene, cam, hidden)) await new Promise(f => setTimeout(f, 30)); L.wake(); window.ready = true;
+  hidden.forEach(o => { o.visible = false; p.root.add(o); }); await scalda(hidden); window.ready = true;
   /* se il sistema toglie la scheda grafica alla pagina, si vede il muro finché non torna */
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); root.classList.remove('live', 'via'); }); cv.addEventListener('webglcontextrestored', () => { scene.environment = studioEnv(r); sun.shadow.map?.dispose(); sun.shadow.map = null; size.again(); L.wake(); setTimeout(live, 120); });
 };
