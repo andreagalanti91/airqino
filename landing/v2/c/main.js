@@ -89,7 +89,8 @@ const boot = async () => {
     /* la barra del browser che si nasconde sul telefono cambia solo l'altezza della finestra: lì non si ricostruisce nulla */
     const now = [innerWidth, light ? cv.clientHeight : innerHeight, $('main').offsetHeight, devicePixelRatio, fonts].join(); if (now === was) return; was = now;
     W = innerWidth; H = cv.clientHeight; const cap = light ? 1.75 : 2; dpr = base = Math.min(devicePixelRatio || 1, cap, Math.sqrt((light ? 2.2e6 : 5e6) / (W * H))); tune = adapt(ratio); r.setPixelRatio(dpr); r.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); track.measure(mobile()); build(); flows = $$('.flow').map(e => { const b = e.getBoundingClientRect(); return [b.top + scrollY, b.bottom + scrollY]; }); L?.wake(); };
-  const C = (c, S, k) => c.setRGB(S[k + 'R'], S[k + 'G'], S[k + 'B']); let L, tune, warm = 0, fonts = 0; const v = new THREE.Vector3();
+  const C = (c, S, k) => c.setRGB(S[k + 'R'], S[k + 'G'], S[k + 'B']); let L, tune, warm = 1, fonts = 0; const v = new THREE.Vector3();
+  /* warm: il primo fotogramma disegna anche scheda e ventola, chiuse nella scocca, così lo smontaggio parte senza scatto */
   const draw = (S, t, { px, py, x, dt }) => {
     const hh = VH / 2, hw = hh * cam.aspect, fit = mobile() ? 1 : Math.min(1, W / H / 1.62);
     rig.position.set(S.x * hw, S.y * hh, 0); rig.scale.setScalar(S.s * fit); p.holder.rotation.set(S.rx + py * .08, S.ry + px * .22 * (1 - S.e), S.rz); rig.rotation.y = S.yw + px * .12 * S.e;
@@ -111,7 +112,6 @@ const boot = async () => {
   size(); await r.compileAsync(scene, cam).catch(() => { });
   L = loop({ lenis, track, draw, cover: x => { const c = flows.some(([a, b]) => x > a + 2 && x + H < b - 2); if (c !== hid) { hid = c; $('#tags').style.visibility = c ? 'hidden' : 'visible'; } return c; } });
   addEventListener('resize', size); new ResizeObserver(size).observe($('main')); document.fonts.ready.then(() => { fonts = 1; size(); });
-  /* l'interno (scheda e ventola) si prepara appena la pagina è ferma, chiuso nella scocca: così lo smontaggio parte senza scatto */
-  const idle = window.requestIdleCallback || (f => setTimeout(f, 300)); idle(() => { warm = 1; L.wake(); }, { timeout: 2500 }); window.__api = { track, scene, r, cam, p }; window.ready = true;
+   window.__api = { track, scene, r, cam, p }; window.ready = true;
 };
 boot();
