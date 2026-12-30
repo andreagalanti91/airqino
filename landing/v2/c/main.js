@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { createProduct, studioEnv, explode } from '../core/product.js';
 import { createTrack, col } from '../core/track.js';
 import { adapt } from '../core/adapt.js';
-import { steps } from '../core/warm.js';
+import { steps, compile, warmUp } from '../core/warm.js';
 import { $, $$, GAS, LIVREE, setup, loop, still, mobile } from '../core/ui.js';
 import labelUrl from '../assets/label-c.webp';
 import fallback from '../assets/outdoor2.webp';
@@ -89,13 +89,12 @@ const boot = async () => {
   const size = () => {
     /* la barra del browser che si nasconde sul telefono cambia solo l'altezza della finestra: lì non si ricostruisce nulla */
     const now = [innerWidth, light ? cv.clientHeight : innerHeight, $('main').offsetHeight, devicePixelRatio, fonts].join(); if (now === was) return; was = now;
-    W = innerWidth; H = cv.clientHeight; const cap = light ? 1.75 : 2; dpr = base = Math.min(devicePixelRatio || 1, cap, Math.sqrt((light ? 2.2e6 : 5e6) / (W * H))); tune = adapt(ratio); r.setPixelRatio(dpr); r.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); track.measure(mobile()); build(); flows = $$('.flow').map(e => { const b = e.getBoundingClientRect(); return [b.top + scrollY, b.bottom + scrollY]; }); L?.wake(); };
-  const C = (c, S, k) => c.setRGB(S[k + 'R'], S[k + 'G'], S[k + 'B']); let L, tune, warm = 1, fonts = 0; const v = new THREE.Vector3();
-  /* warm: il primo fotogramma disegna anche scheda e ventola, chiuse nella scocca, così lo smontaggio parte senza scatto */
+    W = innerWidth; H = cv.clientHeight; const cap = light ? 1.75 : 2; dpr = base = Math.min(devicePixelRatio || 1, cap, Math.sqrt((light ? 2.2e6 : 5e6) / (W * H))); tune = adapt(ratio); r.setPixelRatio(dpr); r.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); track.measure(mobile()); build(); flows = $$('.flow').map(e => { const b = e.getBoundingClientRect(); return [b.top + scrollY, b.bottom + scrollY]; }); L?.wake(); }; size.again = () => { was = ''; size(); };
+  const C = (c, S, k) => c.setRGB(S[k + 'R'], S[k + 'G'], S[k + 'B']); let L, tune, fonts = 0; const v = new THREE.Vector3();
   const draw = (S, t, { px, py, x, dt }) => {
     const hh = VH / 2, hw = hh * cam.aspect, fit = mobile() ? 1 : Math.min(1, W / H / 1.62);
     rig.position.set(S.x * hw, S.y * hh, 0); rig.scale.setScalar(S.s * fit); p.holder.rotation.set(S.rx + py * .08, S.ry + px * .22 * (1 - S.e), S.rz); rig.rotation.y = S.yw + px * .12 * S.e;
-    explode(p.parts, S.e); p.root.position.y = -1.5 - S.ax; const open = S.e > .004; p.parts.core.visible = p.parts.fan.visible = open || warm > 0; if (warm) warm--; p.parts.rotor.rotation.y = still ? 0 : t * 4;
+    explode(p.parts, S.e); p.root.position.y = -1.5 - S.ax; const open = S.e > .004; p.parts.core.visible = p.parts.fan.visible = open; p.parts.rotor.rotation.y = still ? 0 : t * 4;
     zw = -1.55 * S.s * fit - .35 - S.back * fit; /* aperta e di traverso, la stazione occupa più profondità: il muro arretra quanto serve, a ogni larghezza */ { const a = Math.abs(rig.rotation.y) + Math.abs(S.rx), g = 1.52 * S.s * fit, need = (Math.tan(a) * (hw + g * Math.sin(a)) + g * Math.cos(a)) / (1 - hw * Math.tan(a) / 12) + .22; zw += (Math.min(zw, -need) - zw) * Math.min(1, S.e * 3.2); } wall.position.z = zw;
     const dir = new THREE.Vector3(S.sx, S.sy, 1.15).normalize(); sun.target.position.set(rig.position.x + S.gx, rig.position.y, 0); sun.position.copy(sun.target.position).addScaledVector(dir, 30); C(sun.color, S, 'l'); sun.intensity = S.k; sun.target.updateMatrixWorld();
     C(amb.color, S, 'd'); amb.intensity = S.a * 1.25; scene.environmentIntensity = S.a * .72; scene.environmentRotation.y = S.ry * .16; C(wall.material.color, S, 'w');
@@ -109,10 +108,17 @@ const boot = async () => {
     });
     return open;
   };
-  /* gli shader si compilano prima del primo fotogramma, senza bloccare la pagina */
+  /* prima solo ciò che si vede in apertura; scheda e ventola, chiuse nella scocca, subito dopo */
+  const hidden = [p.parts.core, p.parts.fan]; hidden.forEach(o => o.removeFromParent());
   size(); await steps(r, scene, cam);
   L = loop({ lenis, track, draw, cover: x => { const c = flows.some(([a, b]) => x > a + 2 && x + H < b - 2); if (c !== hid) { hid = c; $('#tags').style.visibility = c ? 'hidden' : 'visible'; } return c; } });
   addEventListener('resize', size); new ResizeObserver(size).observe($('main')); document.fonts.ready.then(() => { fonts = 1; size(); });
-   window.__api = { track, scene, r, cam, p }; window.ready = true;
+  window.__api = { track, scene, r, cam, p }; const root = document.documentElement;
+  /* il 3D copre l'apertura solo quando ha già disegnato */
+  const live = () => { root.classList.add('live'); setTimeout(() => root.classList.add('via'), 900); }; requestAnimationFrame(() => requestAnimationFrame(live));
+  hidden.forEach(o => { o.visible = false; p.root.add(o); }); await compile(r, scene, cam);
+  for (const _ of warmUp(r, scene, cam, hidden)) await new Promise(f => setTimeout(f, 30)); L.wake(); window.ready = true;
+  /* se il sistema toglie la scheda grafica alla pagina, si vede il muro finché non torna */
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); root.classList.remove('live', 'via'); }); cv.addEventListener('webglcontextrestored', () => { scene.environment = studioEnv(r); sun.shadow.map?.dispose(); sun.shadow.map = null; size.again(); L.wake(); setTimeout(live, 120); });
 };
 boot();
