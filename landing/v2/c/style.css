@@ -2,12 +2,12 @@
 @import '../core/base.css';
 @import './config.css';
 :root{--ink:#241c1a;--cream:#fbf4ea;--paper:#f4eee5;--brick:#8f3f22;--gx:clamp(20px,2.4vw,44px);--f:"Schibsted Grotesk Variable",Arial,sans-serif}
-body{font:400 clamp(16px,1.15vw,19px)/1.5 var(--f);color:var(--ink);background:#d9c9bd}
+body{font:400 clamp(16px,1.15vw,19px)/1.5 var(--f);color:var(--ink)}
 h1,h2,h3{font-weight:500;letter-spacing:-.03em;line-height:1.02}h2{font-size:clamp(38px,5.2vw,96px)}h3{font-size:clamp(21px,1.7vw,30px);line-height:1.15;letter-spacing:-.02em}
 #stage{position:fixed;inset:0;width:100vw;height:100lvh;z-index:0}main,footer{position:relative;z-index:1}main>section{position:relative}
 /* Apertura: tre strati fermi, identici al primo fotogramma del 3D. Misure in altezze di schermo, come nella scena */
 #stage{opacity:0;transition:opacity .7s ease}.live #stage,.nogl #stage{opacity:1}.still #stage{transition:none}
-.apre{position:fixed;inset:0 0 auto;height:100lvh;z-index:0;overflow:hidden;pointer-events:none;background:#dfbdac url(../assets/apre-l-muro.webp) 50% 0/auto 100% no-repeat}.stazione{background:none;transition:opacity .4s ease}.giu .stazione,.nogl .stazione{opacity:0}
+.apre{position:fixed;inset:0 0 auto;height:100lvh;z-index:0;overflow:hidden;pointer-events:none;background:#dfbdac url(../assets/apre-l-muro.webp) 50% 0/auto 100% no-repeat}.stazione{background:none;transition:opacity .4s ease}.giu .stazione,.nogl .stazione{opacity:0}html{background:#dfbdac}.muro{transition:opacity .4s ease}html.giu:not(.live) .muro{opacity:0}
 .stazione i{position:absolute;left:calc(50% - 38.704lvh);top:30.278lvh;width:77.407lvh;height:69.722lvh;background:url(../assets/apre-l-stazione.webp) 0 0/100% 100% no-repeat}
 .apre-t{position:absolute;inset:0 0 auto;height:100lvh;z-index:0;padding-top:calc(clamp(66px,9.5vh,104px) - .067em);text-align:center;font-weight:600;font-size:min(27vw,58vh);line-height:.86;letter-spacing:-.055em;white-space:nowrap;overflow:hidden;color:transparent;background:url(../assets/apre-l-luce.webp) 50% 0/auto 100% no-repeat;-webkit-background-clip:text;background-clip:text;pointer-events:none;user-select:none}
 .via .apre,.via .apre-t,.nogl .apre-t{display:none}
