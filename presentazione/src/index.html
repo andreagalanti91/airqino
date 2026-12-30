@@ -32,7 +32,7 @@
   <ul class="three">
     <li><button data-open="landing" aria-label="Apri la landing"><span class="pic"><img src="{{landing.webp}}" alt="" width="1280" height="800"></span><span class="tx"><b>Landing</b><span>UX/UI design e sviluppo frontend</span></span><i class="btn outline sm" aria-hidden="true">Apri</i></button></li>
     <li><button data-open="dashboard" aria-label="Apri la dashboard"><span class="pic"><img src="{{panoramica.webp}}" alt="" width="1600" height="1000"></span><span class="tx"><b>Dashboard</b><span>UX/UI design e sviluppo frontend</span></span><i class="btn outline sm" aria-hidden="true">Apri</i></button></li>
-    <li><button data-open="app" aria-label="Apri l’applicazione"><span class="pic ph"><img src="{{app-2.webp}}" alt="" width="603" height="1311"><img src="{{app-3.webp}}" alt="" width="603" height="1311"></span><span class="tx"><b>Applicazione</b><span>UX/UI design</span></span><i class="btn outline sm" aria-hidden="true">Apri</i></button></li>
+    <li><button data-open="app" aria-label="Apri l’applicazione"><span class="pic ph"><img src="{{ios-stazione.webp}}" alt="" width="603" height="1311"><img src="{{ios-allerta.webp}}" alt="" width="603" height="1311"></span><span class="tx"><b>Applicazione</b><span>UX/UI design</span></span><i class="btn outline sm" aria-hidden="true">Apri</i></button></li>
   </ul>
 </section>
 
@@ -44,7 +44,7 @@
     <figure class="scr s-dash"><img src="{{panoramica.webp}}" alt="La dashboard di AirQino" width="1600" height="1000"><figcaption>Dashboard</figcaption></figure>
     <canvas id="gl" aria-hidden="true"></canvas>
     <img class="still" id="still" src="{{stazione3d.webp}}" alt="La stazione AirQino Outdoor" loading="lazy" hidden>
-    <figure class="scr s-app"><img src="{{app-3.webp}}" alt="L’app di AirQino" width="603" height="1311"><figcaption>Applicazione</figcaption></figure>
+    <figure class="scr s-app"><img src="{{ios-allerta.webp}}" alt="L’app di AirQino" width="603" height="1311"><figcaption>Applicazione</figcaption></figure>
   </div>
 </section>
 
@@ -103,18 +103,20 @@
     <div class="chap-h wrap">
       <h2 class="big rv">L’<em>applicazione.</em></h2>
       <div class="side rv"><p class="claim">Il colore dice com’è l’aria.</p><p>Lo sfondo segue i livelli dell’indice europeo: si capisce la situazione prima ancora di leggere un numero.</p>
-      <button class="btn solid" data-open="app">Apri l’applicazione</button></div>
+      <button class="btn solid" data-open="app">Apri l’applicazione</button><div class="seg osw" role="group" aria-label="Sistema"><button data-os="ios" aria-pressed="true">iOS</button><button data-os="android" aria-pressed="false">Android</button></div></div>
     </div>
-  <ul class="meta wrap"><li>Progetto 3 di 3</li><li>UX/UI design</li><li>Otto schermate di presentazione, con dati di esempio</li></ul>
-    <div class="strip" id="strip" role="group" aria-label="Le otto schermate dell’applicazione"><ul>
-      <li><img src="{{app-2.webp}}" alt="Schermata della stazione, sfondo verde" width="603" height="1311" loading="lazy" decoding="async"><p>La stazione adesso</p></li>
-      <li><img src="{{app-3.webp}}" alt="Schermata di allerta, sfondo rosso" width="603" height="1311" loading="lazy" decoding="async"><p>Quando un valore sale</p></li>
-      <li><img src="{{app-4.webp}}" alt="Schermata della scuola, sfondo turchese" width="603" height="1311" loading="lazy" decoding="async"><p>Una risposta per tutti</p></li>
-      <li><img src="{{app-1.webp}}" alt="Schermata della rete con mappa 3D" width="603" height="1311" loading="lazy" decoding="async"><p>Tutta la rete</p></li>
-      <li><img src="{{app-5.webp}}" alt="Schermata delle ultime 24 ore" width="603" height="1311" loading="lazy" decoding="async"><p>Le ultime 24 ore</p></li>
-      <li><img src="{{app-7.webp}}" alt="Schermata con la stazione smontata" width="603" height="1311" loading="lazy" decoding="async"><p>Dentro la stazione</p></li>
-      <li><img src="{{app-6.webp}}" alt="Schermata per creare un avviso, sfondo ocra" width="603" height="1311" loading="lazy" decoding="async"><p>Un avviso su misura</p></li>
-      <li><img src="{{app-8.webp}}" alt="Schermata per aggiungere una stazione" width="603" height="1311" loading="lazy" decoding="async"><p>Una nuova stazione</p></li>
+  <ul class="meta wrap"><li>Progetto 3 di 3</li><li>UX/UI design</li><li>Prototipo navigabile, iOS e Android, con dati di esempio</li></ul>
+    <div class="strip" id="strip" role="group" aria-label="Le schermate dell’applicazione"><ul>
+      <li><img src="{{ios-stazione.webp}}" data-and="{{android-stazione.webp}}" alt="Schermata della stazione, sfondo verde" width="603" height="1311" loading="lazy" decoding="async"><p>La stazione adesso</p></li>
+      <li><img src="{{ios-allerta.webp}}" data-and="{{android-allerta.webp}}" alt="Schermata di allerta, sfondo rosso" width="603" height="1311" loading="lazy" decoding="async"><p>Quando un valore sale</p></li>
+      <li><img src="{{ios-scuola.webp}}" data-and="{{android-scuola.webp}}" alt="Schermata della scuola, sfondo turchese" width="603" height="1311" loading="lazy" decoding="async"><p>Una risposta per tutti</p></li>
+      <li><img src="{{ios-mappa.webp}}" data-and="{{android-mappa.webp}}" alt="Schermata della rete con mappa" width="603" height="1311" loading="lazy" decoding="async"><p>Tutta la rete</p></li>
+      <li><img src="{{ios-ultime-24-ore.webp}}" data-and="{{android-ultime-24-ore.webp}}" alt="Schermata con le ultime 24 ore" width="603" height="1311" loading="lazy" decoding="async"><p>Le ultime 24 ore</p></li>
+      <li><img src="{{ios-dentro.webp}}" data-and="{{android-dentro.webp}}" alt="Schermata con la stazione smontata" width="603" height="1311" loading="lazy" decoding="async"><p>Dentro la stazione</p></li>
+      <li><img src="{{ios-sensori.webp}}" data-and="{{android-sensori.webp}}" alt="Schermata con i sensori sulla scheda" width="603" height="1311" loading="lazy" decoding="async"><p>I sensori da vicino</p></li>
+      <li><img src="{{ios-avviso.webp}}" data-and="{{android-avviso.webp}}" alt="Schermata per creare un avviso" width="603" height="1311" loading="lazy" decoding="async"><p>Un avviso su misura</p></li>
+      <li><img src="{{ios-notifica.webp}}" data-and="{{android-notifica.webp}}" alt="Schermata degli avvisi con una notifica in arrivo" width="603" height="1311" loading="lazy" decoding="async"><p>La notifica che arriva</p></li>
+      <li><img src="{{ios-nuova.webp}}" data-and="{{android-nuova.webp}}" alt="Schermata per aggiungere una stazione e sceglierne i colori" width="603" height="1311" loading="lazy" decoding="async"><p>Una nuova stazione</p></li>
     </ul></div>
   </div>
 </section>
@@ -126,7 +128,7 @@
   </div>
   <div class="fam">
     <figure class="f-tab rv"><div><img src="{{tabella.webp}}" alt="Tabella delle stazioni nella dashboard: Stazione ferroviaria, livello scarsa, NO₂ 67" width="1374" height="824" loading="lazy"><i class="mark" aria-hidden="true"></i></div><figcaption>Nella dashboard</figcaption></figure>
-    <figure class="f-app rv"><img src="{{app-3-crop.webp}}" alt="App: Stazione ferroviaria, livello scarsa, 67 µg/m³ di NO₂" width="900" height="1060" loading="lazy"><figcaption>Nell’applicazione</figcaption></figure>
+    <figure class="f-app rv"><img src="{{app-allerta-dettaglio.webp}}" alt="App: Stazione ferroviaria, livello scarsa, 67 µg/m³ di NO₂" width="900" height="1060" loading="lazy"><figcaption>Nell’applicazione</figcaption></figure>
   </div>
   <ul class="scale rv" aria-label="Scala colori comune, livelli dell’indice europeo">
     <li style="--c:#2FB3B0">Buona</li><li style="--c:#2F9E6E">Discreta</li><li style="--c:#E0A62B">Moderata</li><li style="--c:#DF5138">Scarsa</li><li style="--c:#96163F">Molto scarsa</li><li style="--c:#6D2A86">Estremamente scarsa</li>
@@ -150,7 +152,7 @@
   <ul class="works">
     <li class="rv"><b>Landing</b><span>UX/UI design e sviluppo frontend</span><span>Prototipo funzionante, desktop e telefono</span><button class="btn outline sm" data-open="landing" aria-label="Apri la landing">Apri</button></li>
     <li class="rv"><b>Dashboard</b><span>UX/UI design e sviluppo frontend</span><span>Prototipo navigabile, cinque pagine</span><button class="btn outline sm" data-open="dashboard" aria-label="Apri la dashboard">Apri</button></li>
-    <li class="rv"><b>Applicazione</b><span>UX/UI design</span><span>Otto schermate di presentazione</span><button class="btn outline sm" data-open="app" aria-label="Apri l’applicazione">Apri</button></li>
+    <li class="rv"><b>Applicazione</b><span>UX/UI design</span><span>Prototipo navigabile, iOS e Android</span><button class="btn outline sm" data-open="app" aria-label="Apri l’applicazione">Apri</button></li>
   </ul>
   <p class="cap">Il modello 3D è ricostruito dalle foto pubbliche e l’interno è illustrativo. I dati di dashboard e applicazione sono inventati per la presentazione.</p>
 </section>

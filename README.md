@@ -24,7 +24,7 @@ In `landing/` e `dashboard/` la build crea due versioni: `dist/`, un file unico 
 
 La dashboard segue le linee guida Apple su Liquid Glass ([Materials](https://developer.apple.com/design/human-interface-guidelines/materials), [Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars)): stile in `dashboard/src/glass.css`, movimento in `dashboard/src/glass.js`.
 
-In `landing/` e `dashboard/`, `npm run dev` apre l'anteprima locale durante le modifiche. `presentazione/app/index.html` è l'anteprima dell'app, già costruita.
+In `landing/` e `dashboard/`, `npm run dev` apre l'anteprima locale durante le modifiche. L'app è in `app/`; `presentazione/app/index.html` è la vecchia anteprima statica.
 
 ## Online
 

@@ -22,10 +22,13 @@ const vid = $('.frame video'); new IntersectionObserver(([e]) => { if (still) re
 { const t = $$('.tabs button'), im = $$('.shots img'); const pick = (i, f) => { t.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; im[k].classList.toggle('on', k === i); im[k].setAttribute('aria-hidden', k !== i); }); $('#dp').setAttribute('aria-labelledby', 't' + i); f && t[i].focus(); };
   t.forEach((b, i) => { b.onclick = () => pick(i); b.onkeydown = e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick((i + d + t.length) % t.length, true); } }; }); pick(0); }
 
+/* iOS o Android: cambia le schermate e il prototipo che si apre */
+let os = ''; { const im = $$('#strip img'); im.forEach(i => i.dataset.ios = i.getAttribute('src')); $$('[data-os]').forEach(b => b.onclick = () => { os = b.dataset.os; im.forEach(i => i.src = os === 'android' ? i.dataset.and : i.dataset.ios); $$('[data-os]').forEach(x => x.setAttribute('aria-pressed', x === b)); }); }
+
 /* visore: i prodotti veri, a schermo intero */
 const vw = $('#viewer'), vb = $('#vbody'), names = { landing: 'Landing AirQino', dashboard: 'Dashboard AirQino', app: 'Applicazione AirQino' }, label = { landing: 'Landing', dashboard: 'Dashboard', app: 'Applicazione' }, blobs = {}; let back;
 const url = p => { const s = document.getElementById('p-' + p); if (!s) return `${p}/index.html`; return blobs[p] ??= URL.createObjectURL(new Blob([JSON.parse(s.textContent)], { type: 'text/html' })); };
-const show = (p, hash = '') => { const f = document.createElement('iframe'); f.title = names[p]; f.allow = 'fullscreen'; f.src = url(p) + hash;
+const show = (p, hash = '') => { const f = document.createElement('iframe'); f.title = names[p]; f.allow = 'fullscreen'; f.src = url(p) + (p === 'app' && os && !document.getElementById('p-app') ? '?os=' + os : '') + hash;
   /* finché la pagina si apre si vede già di quale progetto si tratta */
   const w = document.createElement('div'), im = new Image(), t = document.createElement('span'); w.className = 'wait'; w.setAttribute('role', 'status'); im.alt = ''; im.src = $(`.three [data-open=${p}] img`).src; t.textContent = label[p]; w.append(im, t); f.onload = () => w.classList.add('off'); vb.replaceChildren(f, w); $$('[data-p]').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p)); };
 /* la pagina si scarica appena il puntatore si avvicina al pulsante */
