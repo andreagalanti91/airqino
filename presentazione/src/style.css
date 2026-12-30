@@ -55,6 +55,7 @@ h1 em{margin-right:-.05em}h1 .w{display:inline-block;white-space:pre;animation:u
 
 .dtel{position:absolute;right:28px;bottom:-56px;width:15.5%;height:auto;border-radius:min(2vw,28px);box-shadow:0 30px 70px rgba(10,14,40,.45)}.dash+.cap{margin-top:36px;max-width:min(80ch,72%)}
 .ideas{margin-top:110px;border-top:1px solid var(--line);padding-top:28px}.ideas-h{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}.ideas-h h3{font-size:clamp(34px,4vw,60px);line-height:1;letter-spacing:-.045em}.ideas-h p{color:var(--fg-muted)}
+.ig{gap:28px}.ipic{display:block;width:100%;padding:0;border:0;border-radius:6px;overflow:hidden;background:var(--surface);cursor:pointer;margin-bottom:20px}.ipic img{width:100%;height:auto;transition:transform .8s var(--ease)}@media(hover:hover){.ipic:hover img{transform:scale(1.025)}}
 .dash{position:relative;display:grid;grid-template-columns:minmax(230px,.36fr) 1fr;gap:40px;align-items:start}
 .tabs{border-top:1px solid var(--line)}.tabs button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg-muted);font:inherit;font-size:22px;letter-spacing:inherit;padding:18px 0 16px;cursor:pointer;transition:color .2s}
 .tabs button:hover,.tabs [aria-selected=true]{color:var(--fg)}.tabs span{display:grid;font-size:16px;line-height:1.4;color:var(--fg-muted);max-height:0;opacity:0;overflow:hidden;transition:max-height .45s var(--ease),opacity .3s}.tabs [aria-selected=true] span{max-height:80px;opacity:1;padding-top:6px}
