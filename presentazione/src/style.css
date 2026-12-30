@@ -64,7 +64,7 @@ h1 em{margin-right:-.05em}h1 .w{display:inline-block;white-space:pre;animation:u
 
 .appx{height:340vh;margin-top:170px}.apin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:80px}
 .appx .chap-h{margin-bottom:min(28px,3vh);width:100%}.appx .side p{max-width:54ch;margin-bottom:20px}.appx .side .claim{margin-bottom:8px}.appx .big{font-size:clamp(40px,min(6.4vw,10.5vh),100px)}
-.seg.osw{display:inline-flex;vertical-align:middle;margin-left:12px}.osw button{padding:10px 18px}.strip ul{display:flex;gap:28px;padding:0 var(--pad);width:max-content;will-change:transform}.strip img{width:auto;height:clamp(200px,calc(100svh - 400px),560px);border-radius:min(4.6vh,50px)}.strip p{font-size:16px;color:var(--fg-muted);margin-top:14px}
+.seg.osw{display:inline-flex;vertical-align:middle;margin-left:12px}.osw button{padding:11px 18px}.strip ul{display:flex;gap:28px;padding:0 var(--pad);width:max-content;will-change:transform}.strip img{width:auto;height:clamp(200px,calc(100svh - 400px),560px);border-radius:min(4.6vh,50px)}.strip p{font-size:16px;color:var(--fg-muted);margin-top:14px}
 
 .fam{display:grid;grid-template-columns:1.72fr 1fr;gap:28px;align-items:end}.fam figure div{position:relative}.fam img{width:100%;height:auto;border-radius:6px}.fam figcaption{font-size:16px;color:var(--fg-muted);margin-top:14px}
 .mark{position:absolute;border:2px solid #DF5138;border-radius:10px;left:2.4%;right:2.4%;top:77%;height:11%}
@@ -75,7 +75,7 @@ h1 em{margin-right:-.05em}h1 .w{display:inline-block;white-space:pre;animation:u
 .end{position:relative;isolation:isolate;overflow:hidden;margin-top:170px;padding-top:190px;padding-bottom:32px}
 .endlight{position:absolute;inset:0;z-index:-1;background:radial-gradient(62% 95% at 100% 108%,var(--accent-bright),var(--accent-strong) 24%,var(--accent-deep) 58%,transparent 86%);opacity:.8}
 .huge{font-size:clamp(64px,17vw,270px);line-height:.95;letter-spacing:-.04em}.huge em{color:var(--accent)}
-.end-r{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;margin:44px 0 90px}.end-r p{display:flex;gap:28px}.end-r p a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}.end-r p a:hover{text-decoration-color:var(--accent)}
+.end-r{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;margin:44px 0 90px}.end-r p{display:flex;gap:28px}.end-r p a{padding:10px 0;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}.end-r p a:hover{text-decoration-color:var(--accent)}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:22px;font-size:15px;color:var(--fg)}
 
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.js .rv.in{opacity:1;transform:none}
@@ -97,4 +97,7 @@ h1 em{margin-right:-.05em}h1 .w{display:inline-block;white-space:pre;animation:u
 .fam{grid-template-columns:1fr}.scale{grid-template-columns:repeat(3,1fr);gap:16px 6px;margin-top:36px;font-size:14px}.scale li::before{border-radius:0!important}
 .works{font-size:18px;margin-top:32px}.works li{grid-template-columns:1fr auto;gap:4px 16px}.works span{grid-column:1;font-size:16px}.works .btn{grid-column:2;grid-row:1/4}
 .end{margin-top:110px;padding-top:110px}.end-r{margin:32px 0 60px}.s-land,.s-dash{width:66vw}.s-app{width:25vw}.s-app img{border-radius:3.4vw}.wsw{display:none}.vbar{padding-left:10px;padding-right:10px}.seg button{padding:7px 9px;font-size:14px;letter-spacing:-.02em}}
+/* tablet: i tre progetti restano affiancati */
+@media(min-width:640px) and (max-width:996.98px){.three{grid-template-columns:1.25fr 1.25fr 1fr;gap:16px}.three button{grid-template-columns:1fr;gap:12px;padding:0;border:0}.pic{height:20.4vw}.intro{min-height:0;padding-top:22vw;padding-bottom:40px}.ph img{width:40%;border-radius:12px}.three .btn{justify-self:start}.lead-foot{grid-template-columns:1fr 1.4fr}h1{font-size:min(9.4vw,17svh)}}
+@media(max-width:359.98px){:root{--pad:16px}.head{gap:8px}.sub{font-size:11px}.head .btn{padding:8px 13px;font-size:14px}h1{font-size:44px}.three button{grid-template-columns:84px minmax(0,1fr) auto;gap:10px}.pic{height:58px}.three .btn{padding:8px 13px}.seg button{padding:7px 6px;font-size:13px}.huge{font-size:16vw}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.js .rv{opacity:1;transform:none;transition:none}.stage{height:100svh}.appx{height:auto}.apin{position:static;height:auto}.strip{overflow-x:auto}}
