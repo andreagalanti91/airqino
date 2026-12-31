@@ -41,6 +41,11 @@ $$('[data-p]').forEach(b => b.onclick = () => show(b.dataset.p));
 $$('[data-w]').forEach(b => b.onclick = () => { vb.classList.toggle('phone', b.dataset.w === 'phone'); $$('[data-w]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
 $('#vclose').onclick = () => vw.close(); vw.addEventListener('close', () => { vb.replaceChildren(); root.style.overflow = ''; lenis?.start(); back?.focus({ preventScroll: true }); });
 
+/* mockup ingranditi, con frecce e tasti */
+{ const d = $('#lb'), i = $('#lb-i'), t = $('#lb-t'), m = $$('.mk'); let k = 0; const go = n => { k = (n + m.length) % m.length; const s = m[k].firstElementChild; i.src = s.src; i.alt = s.alt; t.textContent = `${s.alt} (${k + 1} di ${m.length})`; };
+  m.forEach((b, n) => b.onclick = () => { go(n); lenis?.stop(); root.style.overflow = 'hidden'; d.showModal(); }); $('#lb-p').onclick = () => go(k - 1); $('#lb-n').onclick = () => go(k + 1); $('#lb-x').onclick = () => d.close();
+  d.onclick = e => { if (e.target === d || e.target === i) d.close(); }; d.onkeydown = e => { if (e.key === 'ArrowRight') go(k + 1); if (e.key === 'ArrowLeft') go(k - 1); }; d.addEventListener('close', () => { root.style.overflow = ''; lenis?.start(); m[k].focus({ preventScroll: true }); }); }
+
 /* onde Ultraviolet, dal sito di Andrea */
 const waves = (() => {
   const cv = $('#waves'), gl = cv.getContext('webgl', { antialias: false, alpha: false }); if (!gl) return null;
