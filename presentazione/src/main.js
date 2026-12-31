@@ -3,7 +3,7 @@ import Lenis from 'lenis';
 import { adapt } from './adapt.js';
 import { steps } from './warm.js';
 import { createProduct, studioEnv, explode } from './product.js';
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement;
 root.classList.add('js');
 const cl = v => Math.max(0, Math.min(1, v)), ss = (a, b, v) => { v = cl((v - a) / (b - a)); return v * v * (3 - 2 * v); }, mix = (a, b, t) => a + (b - a) * t;
@@ -18,7 +18,7 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 const vid = $('.frame video'); new IntersectionObserver(([e]) => { if (still) return; e.isIntersecting ? vid.play().catch(() => { }) : vid.pause(); }, { threshold: .1 }).observe(vid);
 
 /* video di presentazione: si scarica solo quando lo si avvia */
-{ const v = $('#film'), b = $('#play'); b.onclick = () => { v.controls = true; v.parentNode.classList.add('on'); v.play().catch(() => { }); v.focus({ preventScroll: true }); }; v.onended = () => { v.controls = false; v.parentNode.classList.remove('on'); v.load(); }; new IntersectionObserver(([e]) => { if (!e.isIntersecting && !v.paused) v.pause(); }).observe(v); $$('[data-open]').forEach(x => x.addEventListener('click', () => v.pause())); }
+$$('.film').forEach(x => { const v = $('video', x), b = $('button', x); b.onclick = () => { v.controls = true; v.parentNode.classList.add('on'); v.play().catch(() => { }); v.focus({ preventScroll: true }); }; v.onended = () => { v.controls = false; v.parentNode.classList.remove('on'); v.load(); }; new IntersectionObserver(([e]) => { if (!e.isIntersecting && !v.paused) v.pause(); }).observe(v); $$('[data-open]').forEach(x => x.addEventListener('click', () => v.pause())); });
 
 { const s = $('#strip'); if (still || innerWidth < 997) s.tabIndex = 0; }
 /* pagine della dashboard */
@@ -30,10 +30,11 @@ let os = ''; { const im = $$('#strip img'); im.forEach(i => i.dataset.ios = i.ge
 
 /* visore: i prodotti veri, a schermo intero */
 const vw = $('#viewer'), vb = $('#vbody'), names = { landing: 'Landing AirQino', dashboard: 'Dashboard AirQino', app: 'Applicazione AirQino' }, label = { landing: 'Landing', dashboard: 'Dashboard', app: 'Applicazione' }, blobs = {}; let back;
-const url = p => { const s = document.getElementById('p-' + p); if (!s) return `${p}/index.html`; return blobs[p] ??= URL.createObjectURL(new Blob([JSON.parse(s.textContent)], { type: 'text/html' })); };
-const show = (p, hash = '') => { const f = document.createElement('iframe'); f.title = names[p]; f.allow = 'fullscreen'; f.src = url(p) + (p === 'app' && os && !document.getElementById('p-app') ? '?os=' + os : '') + hash;
+const url = p => { const s = document.getElementById('p-' + p); if (!s) return (document.getElementById('p-landing') ? 'https://andreagalanti91.github.io/airqino/' : '') + p + '/index.html'; return blobs[p] ??= URL.createObjectURL(new Blob([JSON.parse(s.textContent)], { type: 'text/html' })); };
+const nome = p => $(`[data-p=${p}]`).textContent;
+const show = (p, hash = '') => { $$('[data-g]').forEach(g => g.hidden = !$(`[data-p=${p}]`, g)); const f = document.createElement('iframe'); f.title = names[p] || 'Concept AirQino ' + nome(p); f.allow = 'fullscreen'; f.src = url(p) + (p === 'app' && os && !document.getElementById('p-app') ? '?os=' + os : '') + hash;
   /* finché la pagina si apre si vede già di quale progetto si tratta */
-  const w = document.createElement('div'), im = new Image(), t = document.createElement('span'); w.className = 'wait'; w.setAttribute('role', 'status'); im.alt = ''; im.src = $(`.three [data-open=${p}] img`).src; t.textContent = label[p]; w.append(im, t); f.onload = () => w.classList.add('off'); vb.replaceChildren(f, w); $$('[data-p]').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p)); };
+  const w = document.createElement('div'), im = new Image(), t = document.createElement('span'); w.className = 'wait'; w.setAttribute('role', 'status'); im.alt = ''; im.src = $(`[data-open=${p}] img`).src; t.textContent = label[p] || 'AirQino ' + nome(p); w.append(im, t); f.onload = () => w.classList.add('off'); vb.replaceChildren(f, w); $$('[data-p]').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p)); };
 /* la pagina si scarica appena il puntatore si avvicina al pulsante */
 const pre = {}; $$('[data-open]').forEach(b => ['pointerenter', 'focus', 'touchstart'].forEach(ev => b.addEventListener(ev, () => { const p = b.dataset.open; if (pre[p] || document.getElementById('p-' + p)) return; pre[p] = 1; const l = document.createElement('link'); l.rel = 'prefetch'; l.href = url(p); document.head.append(l); }, { passive: true })));
 $$('[data-open]').forEach(b => b.onclick = () => { back = b; lenis?.stop(); root.style.overflow = 'hidden'; vw.showModal(); show(b.dataset.open, b.dataset.hash); });

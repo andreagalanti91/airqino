@@ -53,7 +53,7 @@
     <h2 class="big rv">I tre progetti in un <em>minuto.</em></h2>
     <div class="side rv"><p>Landing, dashboard e applicazione in movimento, una dopo l’altra. Il video si capisce anche senza audio.</p></div>
   </div>
-  <div class="film"><video id="film" playsinline preload="none" poster="assets/video.webp" width="1280" height="720" aria-label="Video di presentazione dei tre progetti"><source src="assets/video.mp4" type="video/mp4"></video><button class="btn solid" id="play">Guarda il video</button></div>
+  <div class="film"><video playsinline preload="none" poster="assets/video.webp" width="1280" height="720" aria-label="Video di presentazione dei tre progetti"><source src="assets/video.mp4" type="video/mp4"></video><button class="btn solid">Guarda il video</button></div>
 </section>
 
 <section class="chap wrap" id="landing">
@@ -187,6 +187,8 @@
   </ul>
   <p class="cap">Il modello 3D è ricostruito dalle foto pubbliche e l’interno è illustrativo. I dati di dashboard e applicazione sono inventati per la presentazione.</p>
 </section>
+
+
 </main>
 
 <footer class="end wrap" id="contatti">
@@ -206,7 +208,7 @@
 
 <dialog class="viewer" id="viewer" aria-label="Prodotto a schermo intero">
   <div class="vbar">
-    <div class="seg" role="group" aria-label="Prodotto"><button data-p="landing">Landing</button><button data-p="dashboard">Dashboard</button><button data-p="app">Applicazione</button></div>
+    <div class="seg" role="group" aria-label="Progetto" data-g="progetti"><button data-p="landing">Landing</button><button data-p="dashboard">Dashboard</button><button data-p="app">Applicazione</button></div><div class="seg" role="group" aria-label="Concept" data-g="concept" hidden></div>
     <div class="vr"><div class="seg wsw" role="group" aria-label="Larghezza"><button data-w="full" aria-pressed="true">Desktop</button><button data-w="phone" aria-pressed="false">Telefono</button></div>
     <button class="btn solid sm" id="vclose">Chiudi</button></div>
   </div>
