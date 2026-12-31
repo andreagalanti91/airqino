@@ -17,6 +17,9 @@ document.addEventListener('click', e => { const a = e.target.closest('a[href^="#
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }); $$('.rv').forEach(e => io.observe(e));
 const vid = $('.frame video'); new IntersectionObserver(([e]) => { if (still) return; e.isIntersecting ? vid.play().catch(() => { }) : vid.pause(); }, { threshold: .1 }).observe(vid);
 
+/* video di presentazione: si scarica solo quando lo si avvia */
+{ const v = $('#film'), b = $('#play'); b.onclick = () => { v.controls = true; v.parentNode.classList.add('on'); v.play().catch(() => { }); v.focus({ preventScroll: true }); }; v.onended = () => { v.controls = false; v.parentNode.classList.remove('on'); v.load(); }; new IntersectionObserver(([e]) => { if (!e.isIntersecting && !v.paused) v.pause(); }).observe(v); $$('[data-open]').forEach(x => x.addEventListener('click', () => v.pause())); }
+
 { const s = $('#strip'); if (still || innerWidth < 997) s.tabIndex = 0; }
 /* pagine della dashboard */
 { const t = $$('.tabs button'), im = $$('.shots img'); const pick = (i, f) => { t.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; im[k].classList.toggle('on', k === i); im[k].setAttribute('aria-hidden', k !== i); }); $('#dp').setAttribute('aria-labelledby', 't' + i); f && t[i].focus(); };

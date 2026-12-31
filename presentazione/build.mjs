@@ -16,7 +16,7 @@ if(fs.existsSync(P+'/app/dist-web'))fs.cpSync(P+'/app/dist-web','dist/app',{recu
 fs.writeFileSync('dist/assets/style.css',sub(css,n=>n));fs.writeFileSync('dist/assets/main.js',js);
 fs.writeFileSync('dist/index.html',sub(html,n=>'assets/'+n).replace('<!--CSS-->','<link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="assets/serif.woff2" crossorigin><link rel="stylesheet" href="assets/style.css"><script defer src="assets/main.js"></script>').replace('<!--JS-->',''));
 // file unico: ogni immagine una volta sola
-let one=sub(html,n=>'@@'+n+'@@');const seen={};one=one.replace(/(src|poster|data-and)="@@([\w.-]+)@@"/g,(_,a,n)=>{if(seen[n])return `data-from="${n}" data-at="${a}"`;seen[n]=1;return `${a}="${uri(n)}" data-id="${n}"`;});
+let one=sub(html,n=>'@@'+n+'@@');const seen={};one=one.replace(/(src|poster|data-and)="@@([\w.-]+)@@"/g,(_,a,n)=>{if(n==='video.mp4')return `${a}="https://andreagalanti91.github.io/airqino/assets/${n}"`;if(seen[n])return `data-from="${n}" data-at="${a}"`;seen[n]=1;return `${a}="${uri(n)}" data-id="${n}"`;});
 const pre=`document.querySelectorAll('[data-from]').forEach(function(e){var o=document.querySelector('[data-id="'+e.dataset.from+'"]');e.setAttribute(e.dataset.at,o.getAttribute('src')||o.getAttribute('poster'))});`;
 const ps=['landing','dashboard','app'].map(k=>`<script type="application/json" id="p-${k}">${JSON.stringify(fs.readFileSync(`${P}/${prod[k]}`,'utf8')).replace(/</g,'\\u003c')}</script>`).join('\n');
 one=one.replace('<!--CSS-->',()=>`<style>${sub(css,uri)}</style>`).replace('<!--JS-->',()=>`${ps}\n<script>${pre}</script>\n<script>${js}</script>`);
