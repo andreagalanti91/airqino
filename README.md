@@ -6,6 +6,7 @@ Proposta di redesign per AirQino, la stazione di monitoraggio della qualità del
 | --- | --- | --- |
 | `landing/` | Landing del prodotto, con la stazione in 3D | `landing/dist/index.html` |
 | `dashboard/` | Dashboard della rete di stazioni | `dashboard/dist/index.html` |
+| `concept/` | Concept di landing per AirQino Turtle, Indoor e Iris, già costruite | `concept/<nome>/index.html` |
 | `presentazione/` | Sito che presenta landing, dashboard e app | `presentazione/dist/index.html` |
 
 Le pagine pronte si aprono con un doppio clic in un browser recente. Per metterle online basta pubblicare la cartella `dist` corrispondente.
@@ -33,6 +34,7 @@ GitHub Pages pubblica il ramo `gh-pages`, che contiene solo `presentazione/dist`
 - presentazione: https://andreagalanti91.github.io/airqino/
 - landing: https://andreagalanti91.github.io/airqino/landing/
 - dashboard: https://andreagalanti91.github.io/airqino/dashboard/
+- concept: https://andreagalanti91.github.io/airqino/turtle/, /indoor/ e /iris/
 
 Per aggiornare le pagine, dopo aver ricostruito e salvato le modifiche su `main`:
 

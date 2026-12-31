@@ -16,7 +16,7 @@
 <header class="head" id="top-bar">
   <a class="name" href="#inizio">Andrea Galanti<span class="sub">AI Product Designer · Team lead</span></a>
   <div class="head-r">
-    <nav class="nav" aria-label="Sezioni"><a href="#landing">Landing</a><a href="#dashboard">Dashboard</a><a href="#app">Applicazione</a><a href="#servizi">Servizi</a></nav>
+    <nav class="nav" aria-label="Sezioni"><a href="#landing">Landing</a><a href="#dashboard">Dashboard</a><a href="#app">Applicazione</a><a href="#servizi">Servizi</a><a href="#altri-prodotti">Altri prodotti</a></nav>
     <a class="btn outline sm" href="#contatti">Parliamone</a>
   </div>
 </header>
@@ -188,6 +188,29 @@
   <p class="cap">Il modello 3D è ricostruito dalle foto pubbliche e l’interno è illustrativo. I dati di dashboard e applicazione sono inventati per la presentazione.</p>
 </section>
 
+<section class="chap wrap" id="altri-prodotti">
+  <div class="chap-h">
+    <h2 class="big rv">Altri tre <em>prodotti.</em></h2>
+    <div class="side rv"><p class="claim">Lo stesso metodo, per tutta la linea AirQino.</p><p>Turtle, Indoor e Iris hanno ciascuno un modello 3D, una landing da aprire e le proprie immagini. Sono concept: mostrano dove può arrivare il lavoro fatto su AirQino Outdoor.</p></div>
+  </div>
+  <article class="cpt" id="turtle">
+    <div class="conf"><div class="rv"><p class="tag">Concept</p><h3>AirQino <em>Turtle.</em></h3><p class="claim">Sa quando aprire le finestre.</p><p>La landing segue una giornata sul davanzale di una casa toscana: le persiane restano chiuse con il traffico del mattino e si aprono quando le polveri scendono. Poi arrivano tramonto, notte, il consiglio sul telefono e la stazione smontata.</p><button class="btn solid" data-open="turtle">Apri la landing di Turtle</button></div>
+    <button class="ipic rv" data-open="turtle" aria-label="Apri la landing di Turtle a schermo intero"><img src="assets/turtle.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><img class="ctel" src="assets/turtle-tel.webp" alt="" width="603" height="1305" loading="lazy" decoding="async"></button></div>
+    <div class="mocks"><div class="mrow rv"><button class="mk w" aria-label="Ingrandisci: Landing di Turtle, le persiane si aprono"><img src="assets/turtle-1.webp" alt="Landing di Turtle, le persiane si aprono" width="1600" height="900" loading="lazy" decoding="async"></button><button class="mk w" aria-label="Ingrandisci: Landing di Turtle, la notte"><img src="assets/turtle-2.webp" alt="Landing di Turtle, la notte" width="1600" height="900" loading="lazy" decoding="async"></button></div></div>
+  </article>
+  <article class="cpt" id="indoor">
+    <div class="conf"><div class="rv"><p class="tag">Concept</p><h3>AirQino <em>Indoor.</em></h3><p class="claim">Ogni stanza ha qualcosa da dirti.</p><p>La landing attraversa un’aula, un ufficio, un ambulatorio e un museo senza mai staccarsi dalla stazione, con il valore che conta scritto sulla parete. Poi mostra la pianta di una scuola con tutte le stanze e la stazione smontata.</p><button class="btn solid" data-open="indoor">Apri la landing di Indoor</button></div>
+    <button class="ipic rv" data-open="indoor" aria-label="Apri la landing di Indoor a schermo intero"><img src="assets/indoor.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><img class="ctel" src="assets/indoor-tel.webp" alt="" width="603" height="1305" loading="lazy" decoding="async"></button></div>
+    <div class="mocks"><div class="mrow rv"><button class="mk w" aria-label="Ingrandisci: Landing di Indoor, l’aula"><img src="assets/indoor-1.webp" alt="Landing di Indoor, l’aula" width="1600" height="900" loading="lazy" decoding="async"></button><button class="mk w" aria-label="Ingrandisci: Landing di Indoor, la stazione smontata"><img src="assets/indoor-2.webp" alt="Landing di Indoor, la stazione smontata" width="1600" height="900" loading="lazy" decoding="async"></button></div></div>
+  </article>
+  <article class="cpt" id="iris">
+    <div class="conf"><div class="rv"><p class="tag">Concept</p><h3>AirQino <em>Iris.</em></h3><p class="claim">Misura quello che respiri, ovunque vai.</p><p>La landing racconta una giornata intera, dalle 07:30 alle 19:30: il colore della pagina è il livello di PM2.5 e l’orologio gigante scorre con chi legge. Poi la giornata diventa un grafico, Iris si smonta e si vedono le sei misure.</p><button class="btn solid" data-open="iris">Apri la landing di Iris</button></div>
+    <button class="ipic rv" data-open="iris" aria-label="Apri la landing di Iris a schermo intero"><img src="assets/iris.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><img class="ctel" src="assets/iris-tel.webp" alt="" width="603" height="1305" loading="lazy" decoding="async"></button></div>
+    <div class="mocks"><div class="mrow rv"><button class="mk w" aria-label="Ingrandisci: Landing di Iris, in metropolitana"><img src="assets/iris-1.webp" alt="Landing di Iris, in metropolitana" width="1600" height="900" loading="lazy" decoding="async"></button><button class="mk w" aria-label="Ingrandisci: Landing di Iris, il prodotto smontato"><img src="assets/iris-2.webp" alt="Landing di Iris, il prodotto smontato" width="1600" height="900" loading="lazy" decoding="async"></button></div></div>
+  </article>
+  <p class="cap">I tre concept sono proposte: modelli 3D ricostruiti dalle foto pubbliche, testi e funzioni da confermare con TEA Group.</p>
+  <div class="tea"><h3 class="rv">E poi tutta <em>TEA Group.</em></h3><p class="rv">Lo stesso metodo si può applicare agli altri prodotti e servizi del gruppo.</p></div>
+</section>
 
 </main>
 
@@ -208,7 +231,7 @@
 
 <dialog class="viewer" id="viewer" aria-label="Prodotto a schermo intero">
   <div class="vbar">
-    <div class="seg" role="group" aria-label="Progetto" data-g="progetti"><button data-p="landing">Landing</button><button data-p="dashboard">Dashboard</button><button data-p="app">Applicazione</button></div><div class="seg" role="group" aria-label="Concept" data-g="concept" hidden></div>
+    <div class="seg" role="group" aria-label="Progetto" data-g="progetti"><button data-p="landing">Landing</button><button data-p="dashboard">Dashboard</button><button data-p="app">Applicazione</button></div><div class="seg" role="group" aria-label="Concept" data-g="concept" hidden><button data-p="turtle">Turtle</button><button data-p="indoor">Indoor</button><button data-p="iris">Iris</button></div>
     <div class="vr"><div class="seg wsw" role="group" aria-label="Larghezza"><button data-w="full" aria-pressed="true">Desktop</button><button data-w="phone" aria-pressed="false">Telefono</button></div>
     <button class="btn solid sm" id="vclose">Chiudi</button></div>
   </div>

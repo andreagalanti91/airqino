@@ -2,16 +2,22 @@
 // claim, testo: frasi comuni a sito e pitch. mk: [file in media/, descrizione, '4:3' o '16:9'], una riga per elenco.
 import fs from 'fs';
 export const prodotti = [
-  { id: 'turtle', nome: 'Turtle', claim: '', testo: '', mk: [] },
-  { id: 'indoor', nome: 'Indoor', claim: '', testo: '', mk: [] },
-  { id: 'iris', nome: 'Iris', claim: '', testo: '', mk: [] },
+  { id: 'turtle', nome: 'Turtle', claim: 'Sa quando aprire le finestre.', testo: 'La landing segue una giornata sul davanzale di una casa toscana: le persiane restano chiuse con il traffico del mattino e si aprono quando le polveri scendono. Poi arrivano tramonto, notte, il consiglio sul telefono e la stazione smontata.', mk: [
+    [['turtle-1.webp', 'Landing di Turtle, le persiane si aprono', '16:9'], ['turtle-2.webp', 'Landing di Turtle, la notte', '16:9']],
+  ] },
+  { id: 'indoor', nome: 'Indoor', claim: 'Ogni stanza ha qualcosa da dirti.', testo: 'La landing attraversa un’aula, un ufficio, un ambulatorio e un museo senza mai staccarsi dalla stazione, con il valore che conta scritto sulla parete. Poi mostra la pianta di una scuola con tutte le stanze e la stazione smontata.', mk: [
+    [['indoor-1.webp', 'Landing di Indoor, l’aula', '16:9'], ['indoor-2.webp', 'Landing di Indoor, la stazione smontata', '16:9']],
+  ] },
+  { id: 'iris', nome: 'Iris', claim: 'Misura quello che respiri, ovunque vai.', testo: 'La landing racconta una giornata intera, dalle 07:30 alle 19:30: il colore della pagina è il livello di PM2.5 e l’orologio gigante scorre con chi legge. Poi la giornata diventa un grafico, Iris si smonta e si vedono le sei misure.', mk: [
+    [['iris-1.webp', 'Landing di Iris, in metropolitana', '16:9'], ['iris-2.webp', 'Landing di Iris, il prodotto smontato', '16:9']],
+  ] },
 ].filter(p => p.claim && fs.existsSync(`../concept/${p.id}/index.html`));
 const video = 'video-concept.mp4', nota = 'I tre concept sono proposte: modelli 3D ricostruiti dalle foto pubbliche, testi e funzioni da confermare con TEA Group.';
 
 const mk = ([f, t, r]) => `<button class="mk${r === '16:9' ? ' w' : ''}" aria-label="Ingrandisci: ${t}"><img src="{{${f}}}" alt="${t}" width="1600" height="${r === '16:9' ? 900 : 1200}" loading="lazy" decoding="async"></button>`;
 const uno = p => `  <article class="cpt" id="${p.id}">
     <div class="conf"><div class="rv"><p class="tag">Concept</p><h3>AirQino <em>${p.nome}.</em></h3><p class="claim">${p.claim}</p><p>${p.testo}</p><button class="btn solid" data-open="${p.id}">Apri la landing di ${p.nome}</button></div>
-    <button class="ipic rv" data-open="${p.id}" aria-label="Apri la landing di ${p.nome} a schermo intero"><img src="{{${p.id}.webp}}" alt="" width="1600" height="1000" loading="lazy" decoding="async"></button></div>
+    <button class="ipic rv" data-open="${p.id}" aria-label="Apri la landing di ${p.nome} a schermo intero"><img src="{{${p.id}.webp}}" alt="" width="1600" height="1000" loading="lazy" decoding="async"><img class="ctel" src="{{${p.id}-tel.webp}}" alt="" width="603" height="1305" loading="lazy" decoding="async"></button></div>
     ${p.mk.length ? `<div class="mocks">${p.mk.map(r => `<div class="mrow rv">${r.map(mk).join('')}</div>`).join('')}</div>` : ''}
   </article>`;
 export const capitolo = () => prodotti.length < 3 ? '' : `<section class="chap wrap" id="altri-prodotti">
