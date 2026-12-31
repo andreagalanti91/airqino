@@ -1,5 +1,5 @@
 // Dati di esempio, generati in modo deterministico. Nessun valore è una misura reale.
-export const NOW = new Date(2026, 11, 30, 17); // ultima ora mostrata
+export const NOW = new Date(2027, 0, 13, 17); // ultima ora mostrata
 export const H = 24 * 760; // ore generate, l'ultima è NOW
 export const ST = [
   { id: 'marconi', n: 'Viale Marconi', t: 'Traffico', x: -.06, z: .36, tr: 1.32, pm: 1.12, o: .82, sig: 92, up: 99.4, cal: '12 nov 2026', src: 'Rete elettrica' },
@@ -29,16 +29,17 @@ export const LEV = [
   { n: 'Scarsa', c: '#df5138' }, { n: 'Molto scarsa', c: '#96163f' }, { n: 'Estremamente scarsa', c: '#6d2a86' },
 ];
 export const dateAt = h => { const d = new Date(NOW); d.setHours(d.getHours() - (H - 1 - h)); return d; };
-const T0 = Date.UTC(2026, 11, 30, 17) - (H - 1) * 36e5; // orologio senza ora legale, per ore e giorni regolari
+const T0 = Date.UTC(2027, 0, 13, 17) - (H - 1) * 36e5; // orologio senza ora legale, per ore e giorni regolari
 export const clock = h => new Date(T0 + h * 36e5);
 export const V = ST.map(() => P.map(() => new Float32Array(H)));
 (() => {
   let a = 20261230; const r = () => ((a = (a * 48271) % 2147483647) / 2147483647), g = () => (r() + r() + r() + r() - 2) * 1.2;
   let syn = 0, ta = 0; const loc = ST.map(() => [0, 0, 0]);
   const bump = (h, c, w) => { let d = Math.abs(h - c); d = Math.min(d, 24 - d); return Math.exp(-d * d / (2 * w * w)); };
+  // stagioni in ritardo di 14 giorni: spostando la data i valori delle ultime 24 ore restano quelli usati anche nell'app
   for (let i = 0; i < H; i++) {
-    const d = clock(i), h = d.getUTCHours(), wd = d.getUTCDay(), doy = (Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(d.getUTCFullYear(), 0, 1)) / 864e5;
-    const win = .5 + .5 * Math.cos((doy - 12) / 365 * 2 * Math.PI), y25 = d.getUTCFullYear() < 2026 ? 1.09 : 1;
+    const d = clock(i - 336), h = d.getUTCHours(), wd = d.getUTCDay(), doy = (Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(d.getUTCFullYear(), 0, 1)) / 864e5;
+    const win = .5 + .5 * Math.cos((doy - 12) / 365 * 2 * Math.PI), y25 = clock(i).getUTCFullYear() < 2026 ? 1.09 : 1;
     syn = syn * .985 + g() * .115; ta = ta * .985 + g() * .42;
     const we = wd === 0 ? .62 : wd === 6 ? .78 : 1, sun = Math.max(0, Math.sin((h - 6) / 13 * Math.PI)) * (h > 6 && h < 19);
     const rush = (bump(h, 8, 1.5) + 1.1 * bump(h, 18.5, 2)) * we, heat = win * (bump(h, 21, 3) + .5 * bump(h, 7, 2));
@@ -76,9 +77,9 @@ export function bins(per, end = H) {
     return { f, t: f + per.bin, n: per.bin === 1 ? `${fmtWd(c)}, ${two(c.getUTCHours())}:00` : per.bin === 6 ? `${fmtWd(c)}, ${two(c.getUTCHours())}–${two((c.getUTCHours() + 6) % 24)}` : `24 ore fino a ${fmtDay(e)}, ${two((e.getUTCHours() + 1) % 24)}:00` }; });
   const w = 24 * 7, n = 52; return Array.from({ length: n }, (_, i) => { const f = end - w * (n - i); return { f, t: f + w, n: `sett. dal ${fmtDay(clock(f))}` }; });
 }
-// medie giornaliere di calendario del 2026
-export const DAY0 = Math.round((Date.UTC(2026, 0, 1) - T0) / 36e5);
-export const daily = (s, p) => { const o = []; for (let f = DAY0; f < H; f += 24) o.push({ f, v: mean(V[s][p], f, Math.min(H, f + 24)) }); return o; };
+// medie giornaliere di calendario: il 2026 intero, oppure fino a `end`
+export const DAY0 = Math.round((Date.UTC(2026, 0, 1) - T0) / 36e5), DAY1 = DAY0 + 8760;
+export const daily = (s, p, end = DAY1) => { const o = []; for (let f = DAY0; f < end; f += 24) o.push({ f, v: mean(V[s][p], f, Math.min(H, f + 24)) }); return o; };
 /* livree e parti del prodotto */
 export const LIV = [
   { k: 'orig', n: 'Originale', dome: '#e8e9eb', r: ['#e8e9eb', '#e8e9eb', '#e8e9eb'] }, { k: 'tri', n: 'Tricolore', dome: '#e8e9eb', r: ['#c8283c', '#e8e9eb', '#12804a'] },

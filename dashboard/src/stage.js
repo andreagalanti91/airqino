@@ -63,19 +63,19 @@ export async function createStage(labelUrl) {
     lx.putImageData(d, 0, 0); hx.globalCompositeOperation = 'source-over'; hx.globalAlpha = 1; hx.drawImage(base, 0, 0); hx.globalCompositeOperation = 'multiply'; hx.globalAlpha = .62; hx.imageSmoothingQuality = 'high'; hx.drawImage(lo, 0, 0, 1024, 1024); hx.globalCompositeOperation = 'source-over'; hx.globalAlpha = 1; heat.needsUpdate = true; dirty = 4;
   };
   /* ---- stato ---- */
-  let small = false, name = '', tune = () => { }, warm = null, host = null, mode = '', W = 1, Hh = 1, dirty = 4, spin = 0, vel = 0, drag = null, auto = -.35, lt = 0, ang = -.62, angT = -.62, api, cur = null, selMap = 0; const st = { open: 0, sensor: null, tone: '#2f9e6e' }, tv = new THREE.Vector3();
+  let txt = 0, small = false, name = '', tune = () => { }, warm = null, host = null, mode = '', W = 1, Hh = 1, dirty = 4, spin = 0, vel = 0, drag = null, auto = -.35, lt = 0, ang = -.62, angT = -.62, api, cur = null, selMap = 0; const st = { open: 0, sensor: null, tone: '#2f9e6e' }, tv = new THREE.Vector3();
   for (const k of ['dome', 'top', 'mid', 'low', 'probe', 'base']) p.mats[k].side = THREE.FrontSide;
   const col = {}; const setLiv = l => { [['top', l.r[0]], ['mid', l.r[1]], ['low', l.r[2]], ['dome', l.dome], ['probe', l.dome]].forEach(([k, c]) => col[k] = new THREE.Color(c)); dirty = 60; };
   setLiv(LIV[0]);
   const goal = () => {
     const vw = VH * W / Hh, o = st.open; let g = { x: 0, y: 0, s: 1, rx: .16, rz: -.05, ax: .05, e: 0, foc: 0 };
-    if (mode === 'card') { const L = 3.1 + 14.6 * o * .5; g.e = o * .5; g.s = Math.min(vw * .82 / 2.9, VH * (o ? .62 : .56) / L); g.ax = o ? 1.15 : .05; g.y = VH * .1; g.rx = o ? .3 : .2; if (small) { g.s *= .78; g.y = VH * .15; } }
+    if (mode === 'card') { const L = 3.1 + 14.6 * o * .5; g.e = o * .5; g.s = Math.min(vw * .82 / 2.9, VH * (o ? .6 : .52) / L); g.ax = o ? 1.15 : .05; g.y = VH * .1; g.rx = o ? .3 : .2; if (!small && W <= 600) { const px = VH / Hh, av = Math.max(120, Hh - txt - 70); g.s = Math.min(vw * .7 / 2.9, av * px / (L * 1.13)); g.x = -vw * .035; g.y = (Hh / 2 - 40 - av / 2) * px; } if (!small && W > 600) { g.s = Math.min(vw * .42 / 2.9, VH * .78 / L); g.x = vw * .22; g.y = 0; } if (small) { g.s = Math.min(vw * .82 / 2.9, VH * .56 / L) * .78; g.y = VH * .15; } }
     else if (st.sensor && SPOT[st.sensor]) { const q = SPOT[st.sensor]; g = { ...g, s: Math.min(2.5, VH * .46, vw * .3) * 1.0, rx: .92, rz: 0, e: 2, foc: 1, ry: -Math.atan2(q[0], q[1]) + .32, y: W > 700 ? .55 : .12, x: 0 }; }
     else if (o) { g.e = .6; g.s = Math.min(vw * .9 / 12.4, VH * .6 / 2.9); g.rz = -Q; g.ax = 1.37; g.y = VH * .03; g.rx = .12; g.yw = -.3; }
     else { g.s = Math.min(VH * .74 / 3.2, vw * .5 / 2.9); g.rx = .18; if (W > 700) g.x = vw * .12; }
     g.yw ??= 0; return g;
   };
-  const resize = () => { if (!host) return; W = Math.max(1, host.clientWidth); Hh = Math.max(1, host.clientHeight); const d = Math.min(2, Math.max(1, Math.sqrt(5e6 / (W * Hh)))); tune = adapt(f => { r.setPixelRatio(d * f); dirty = Math.max(dirty, 2); }); r.setPixelRatio(d); r.setSize(W, Hh, false); cam.aspect = mc.aspect = W / Hh; cam.updateProjectionMatrix(); dirty = 4; };
+  const resize = () => { if (!host) return; W = Math.max(1, host.clientWidth); Hh = Math.max(1, host.clientHeight); txt = mode === 'card' ? host.querySelector('.lev')?.offsetHeight || 0 : 0; const d = Math.min(2, Math.max(1, Math.sqrt(5e6 / (W * Hh)))); tune = adapt(f => { r.setPixelRatio(d * f); dirty = Math.max(dirty, 2); }); r.setPixelRatio(d); r.setSize(W, Hh, false); cam.aspect = mc.aspect = W / Hh; cam.updateProjectionMatrix(); dirty = 4; };
   const ro = new ResizeObserver(resize);
   cv.addEventListener('pointerdown', e => { if (e.button) return; drag = { id: e.pointerId, x: e.clientX }; cv.setPointerCapture(e.pointerId); cv.classList.add('grab'); });
   cv.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const d = e.clientX - drag.x; drag.x = e.clientX; if (mode === 'map') angT = Math.max(-1.7, Math.min(.5, angT + d * .005)); else { spin += d * .009; vel = d * .5; } dirty = 4; });
